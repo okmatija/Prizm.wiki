@@ -55,11 +55,7 @@ Mimic embedded application workflows via auto-reloading, window manipulation, ob
 
 # Contributing
 
-Prizm supports annotations by making comments in .obj files semantically significant, this should be the only way we extend the format i.e., do not add features that encourage users to generate .obj files for Prizm which are not loadable in other viewers
-
-### Coding style
-
-Non-dogmatic, mostly do what you want but sticking to the following conventions would be appreciated
+Prizm supports annotations by making comments in .obj files semantically significant, this should be the only way we extend the format i.e., do not add features that encourage users to generate .obj files for Prizm which are not loadable in other viewers.  The coding style is non-dogmatic but sticking to the following conventions would be appreciated
 
 - Using a single space between an identifier and the :: or : and don't use backslashes in identifiers. This convention is intended to make searching easier. If explicit types are used use single spaces ie : Type =
 - But to improve readability avoid using := for assignments unless the type can be trivially inferred from the context (unfortunately there is a lot of code that doesn't do this, but it can be gradually fixed). Note that with explicit types its a bit harder to search for declarations (unless you also know the type)
