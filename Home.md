@@ -47,12 +47,13 @@ It often happens that only a small region of a given geometry is interesting to 
 * If you get into a situation where the entire shape is accidentally clipped you can use **`c`**  to toggle the clipping shapes, and then **`f`** to re-focus the camera.
 * If multiple items are selected you can set the same clipping sphere on all of them by seeding the sphere on one of the items in the set can be edited for all those items at once.
 
+### C++ API `Prizm.h`
 
+Prizm has a header-only C++ API for writing .obj files with Prism-specific extensions i.e., vertex/element/header/command annotations. The API is conveniently accessed and configured via the UI under `Prism > Tools > API > C++` and the `Copy #include API` button copies the required `#include`s to your clipboard, absolute paths are used so that if you're using Prizm with a project with a CI/CD pipeline this will fail if you accidently check in your debugging code (the pipeline should fail to compile on your remote build machine because it won't be able to find the Prism API headers).
 
-
-### Creating .obj files
-
-The C++ API is conveniently accessed/configured via the UI and a button copies required #includes to your clipboard, absolute paths are used so that if you're using Prizm with a project with a  cannot forget to remove your debug code your
+* The API has functions to write geometry in plain .obj format (based on http://paulbourke.net/dataformats/obj/) as well as functions to write Prism-specific extensions e.g., annotations and command annotations. See the `Prism::documentation()` function for more info
+* The API can be configured to be usable with small standalone projects in which case the it will only depend on the C++ STL (future work could remove this)
+* The API optionally supports working with Unreal data types and module dependencies are optional (e.g., API functions using types/headers from the GeometryCore module can be excluded if you want to use the API in a module which doesn't depend on GeometryCore)
 
 
 ### Annotations and labels
