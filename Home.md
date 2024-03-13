@@ -51,20 +51,11 @@ Many mesh processing algorithms require careful manipulation of indices/interpol
 
 * Obj file comments placed on the same line as vertex/segment/triangle declarations (i.e., lines starting with v, l, or f) create annotations.
 Annotations are tabulated under `Details > Annotations` and pressing the **`Focus`** button will position the camera orbit on the vertex/element centroid and will zoom in on it. When you write a .obj file you can add annotations to a specific vertex/element where you detect a problem, and then use the focus buttons to quickly locate that annotation in Prizm
-* Obj file comments which start with `#!` on a newline are _command annotations_ (this syntax is inspired by the "hashbang" character sequence used to introduce an interpreter directive on Unix). Command annotations allow you specify Prizm console commands, with arguments, which should be executed immediately after an the obj file has been loaded. Command annotations provide a convenient way to configure the item display settings and save you a few clicks. For more details see the `command` and `documentation` functions in the [`Prizm.h`](https://github.com/okmatija/Prizm/blob/master/api/cpp/Prizm.h)
 * Obj file comments placed at the start of the file are parsed into a block/header annotation which is added to the tooltip that appears when the filename is hovered. This is useful to record a comment explaining the geometry stored in a particular file.  This behaviour is off by default but can be enabled via `File > Preferences > Item List > Show Header Annotation Tooltips`
 * Element index labels can be toggled by pressing **`i`** or by clicking the corresponding ribbon button
 * Vertex index/positions labels can be cycled by pressing **`x`** or by clicking the corresponding ribbon button
 * Annotations can be toggled by pressing **`a`** or by clicking the corresponding ribbon button
 * All viewport labels and annotations can be cleared by pressing **`z`**
-
-### `Prizm.h`
-
-Prizm has a header-only C++ API for writing .obj files with Prism-specific extensions i.e., vertex/element/header/command annotations. The API is conveniently accessed and configured via the UI under `Prism > Tools > API > C++`. The `Copy #include API` button copies the required `#include`s to your clipboard, absolute paths are used so that if you're using Prizm with a project with a CI/CD pipeline this will fail if you accidently check in your debugging code (the pipeline should fail to compile on your remote build machine because it won't be able to find the Prism API headers).
-
-* The API has functions to write geometry in plain .obj format (based on http://paulbourke.net/dataformats/obj/) as well as functions to write Prism-specific extensions e.g., annotations and command annotations. See the `Prism::documentation()` function for more info
-* The API can be configured to be usable with small standalone projects in which case the it will only depend on the C++ STL (future work could remove this)
-* The API optionally supports working with Unreal data types and module dependencies are optional (e.g., API functions using types/headers from the GeometryCore module can be excluded if you want to use the API in a module which doesn't depend on GeometryCore)
 
 ### Console commands
 
@@ -74,6 +65,17 @@ Prizm has a console which is used to display messages which inform the user abou
 * The console supports tab-completion for command names, when the name is unique pressing tab will display the command documentation.
 * Commands are invoked with their name followed by space separated arguments, there are no parentheses delimiting arguments or commas separating them. Items are referenced by integers shown in the item list prefixed with a `#` (Note the # is not written in command arguments).
 * If you have access to the Jai compiler you can add console commands by writing a regular Jai procedures and adding a `@RegisterCommand` [note](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#notes), see the examples in [commands.jai](https://github.com/okmatija/Prizm/blob/master/source/console/commands.jai). Any comments immediately above the function definition will be extracted and displayed as documentation in the console.  When writing commands, try to make sure they report useful error messages.
+
+Prizm has console commands which can be used to modify various rendering settings and it can be annoying
+Obj file comments which start with `#!` on a newline are _command annotations_ (this syntax is inspired by the "hashbang" character sequence used to introduce an interpreter directive on Unix). Command annotations allow you specify Prizm console commands, with arguments, which should be executed immediately after an the obj file has been loaded. Command annotations provide a convenient way to configure the item display settings and save you a few clicks. For more details see the `command` and `documentation` functions in the [`Prizm.h`](https://github.com/okmatija/Prizm/blob/master/api/cpp/Prizm.h)
+
+### `Prizm.h`
+
+Prizm has a header-only C++ API for writing .obj files with Prism-specific extensions i.e., vertex/element/header/command annotations. The API is conveniently accessed and configured via the UI under `Prism > Tools > API > C++`. The `Copy #include API` button copies the required `#include`s to your clipboard, absolute paths are used so that if you're using Prizm with a project with a CI/CD pipeline this will fail if you accidently check in your debugging code (the pipeline should fail to compile on your remote build machine because it won't be able to find the Prism API headers).
+
+* The API has functions to write geometry in plain .obj format (based on http://paulbourke.net/dataformats/obj/) as well as functions to write Prism-specific extensions e.g., annotations and command annotations. See the `Prism::documentation()` function for more info
+* The API can be configured to be usable with small standalone projects in which case the it will only depend on the C++ STL (future work could remove this)
+* The API optionally supports working with Unreal data types and module dependencies are optional (e.g., API functions using types/headers from the GeometryCore module can be excluded if you want to use the API in a module which doesn't depend on GeometryCore)
 
 ### Tips/Tricks
 
