@@ -16,14 +16,14 @@ These tool are different in to Prizm in various ways: they have a wildly larger 
 
 It is not a general `.obj` model viewer.
 
-## Loading .obj Files
+### Loading .obj Files
 
 Hot-reloading
 Using * wildcards
 
 Note: Prizm is not a general `.obj` model viewer. The [.obj file format](https://paulbourke.net/dataformats/obj/) is quite extensive but most of these features are not useful when debugging computational geometry algorithms and thus Prizm does not support them.  Prizm aims to load/display only vertex/point/segment/triangle geometry from .obj files, other data like curves is ignored.  By using Prizm's .obj writing API you can ensure you write files Prizm will understand.
 
-## Inspecting .obj Files
+### Inspecting .obj Files
 
 Camera mouse controls
 Focussing
@@ -31,22 +31,22 @@ Clipping sphere
 Shortcuts for render modes
 
 
-## Creating .obj files
+### Creating .obj files
 
 The C++ API is conveniently accessed/configured via the UI and a button copies required #includes to your clipboard, absolute paths are used so that if you're using Prizm with a project with a  cannot forget to remove your debug code your
 
 
-## Annotations
+### Annotations
 
 The annotation feature is implemented by parsing comments in the `.obj` file, carefully designed to be compatible with the obj file format
 
-## Console commands
+### Console commands
 
  by tagging functions with a `@RegisterCommand` [note](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#notes).
 
  Mention it collects documentation
 
-## Tips/Tricks
+### Tips/Tricks
 
 Window resizing
 Window transparency + Debugger
