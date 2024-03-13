@@ -77,7 +77,7 @@ Non-dogmatic, mostly do what you want but sticking to the following conventions 
 - Don't indent line with the case keyword in a switch, but do indent the case body
 
 
-### Release process
+# Release process
 
 This tool is intended to be hackable and compiled from source as you use it. So it doesn't really make sense to release binaries, however, this is what we do while Jai is in closed beta:
 
