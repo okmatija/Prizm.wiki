@@ -1,14 +1,17 @@
-# Manual
+# Feature Overview
 
-TODO Make sure to mention the things mentioned in the README.md RE alternatives to embedding the program. i) files can be automatically reloaded when they change so you can see updates as you step through your program, ii) the Prizm window can also be made transparent and always on top so you can see the updates with side-by-side windows on with one window on top of the other (useful on laptops/small screens), iii) colors are selected based on filenames .  Also, by being a standalone program reading files on the file system makes it easy to use it in all of your projects
-
-### Brief feature overview:
+Prizm offers the following features:
 
 * Load `.obj` geometry from files/folders via drag/drop or via the command line
 * Identify bugs in your algorithms by inspecting geometry using a UI designed to help you work quickly
 * Attach text annotations to points/segments/triangles and view them in the Prizm to help you debug
 * Use console commands to process loaded geometry to help you figure out more complicated bugs
-* Use a convenient header file API to log .obj files from anywhere in your C++ program
+* Use a convenient obj writing API to log .obj files from anywhere in your C++ program
+
+These are discussed in detail in the following sub-sections.
+
+### Brief feature overview:
+
 
 For more details [see the manual](docs/MANUAL.md).
 
@@ -52,6 +55,9 @@ Window resizing
 Window transparency + Debugger
 
 Mimic embedded application workflows via auto-reloading, window manipulation, obj authoring API and color initialization features. Reference the README here too
+
+TODO Make sure to mention the things mentioned in the README.md RE alternatives to embedding the program. i) files can be automatically reloaded when they change so you can see updates as you step through your program, ii) the Prizm window can also be made transparent and always on top so you can see the updates with side-by-side windows on with one window on top of the other (useful on laptops/small screens), iii) colors are selected based on filenames .  Also, by being a standalone program reading files on the file system makes it easy to use it in all of your projects
+
 
 # Contributing
 
