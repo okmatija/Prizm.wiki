@@ -10,14 +10,14 @@
 
 ### Loading .obj Files
 
-* Files and directories can be loaded into Prizm using drag and drop or by passing arguments to the Prizm executable via the command-line (the wildcard `*` is supported and matches any sequence of characters).
-* Loading directories will open a popup where you can select which files in the directory should be loaded. When a directory is loaded it will (by default) auto-load any newly created or modified file, this enables a handy workflow where Prizm monitors and loads files in the directory where your C++ program writes files.
-* Loaded items are added under an appropriate folder name to the item list window in the top left. The checkbox to the left of the filename indicates visibility.
+* Files and directories can be loaded into Prizm using drag and drop or by passing arguments to the Prizm executable via the command-line (the wildcard `*` is supported and matches any sequence of characters)
+* Loading directories will open a popup where you can select which files in the directory should be loaded. When a directory is loaded it will (by default) auto-load any newly created or modified file, this enables a handy workflow where Prizm monitors and loads files in the directory where your C++ program writes files
+* Loaded items are added under an appropriate folder name to the item list window in the top left. The checkbox to the left of the filename indicates visibility
 * Files are given a color by hashing the fully pathed filename which helps differentiate files and make them easier to track across sessions
-* Files which have changed on disk since they were loaded are marked with an asterisk and changed visible items can be reloaded with **`F5`**.
-* Only .obj  files are supported. We attempt to handle errors in the obj file gracefully while reporting errors/warnings in the [Console](#Console commands), details can be found in the "Release Notes" section accessible via Help in the menu bar.
-* You can try loading the examples in the `Prizm/shapes/` folder. Alternatively you load preset shapes which are baked into the executable using `Tools > Create`.
-* Prizm can work with large (250MB+) files representing scanned geometry which cause some other viewers to crash or load extremely slowly.
+* Files which have changed on disk since they were loaded are marked with an asterisk and changed visible items can be reloaded with **`F5`**
+* Only .obj  files are supported. We attempt to handle errors in the obj file gracefully while reporting errors/warnings in the [Console](#Console commands), details can be found in the "Release Notes" section accessible via Help in the menu bar
+* You can try loading the examples in the `Prizm/shapes/` folder. Alternatively you load preset shapes which are baked into the executable using `Tools > Create`
+* Prizm can work with large (250MB+) files representing scanned geometry which cause some other viewers to crash or load extremely slowly
 
 ### Camera Controls
 
