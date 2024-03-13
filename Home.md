@@ -10,15 +10,6 @@ Prizm offers the following features:
 
 These are discussed in detail in the following sub-sections.
 
-### Brief feature overview:
-
-
-For more details [see the manual](docs/MANUAL.md).
-
-These tool are different in to Prizm in various ways: they have a wildly larger scope including modeling or geometry processing (Prizm is narrowly focussed on computational geometry debugging, and out of the box, has only very minimal modeling/processing features which help with debugging). Many of these tools are written in C++ but expose a console or scripting features using other languages (particularly Python), Prizm's perspective is that this increases complexity and it is better to use a single language, we choose Jai because of its simple/powerful feature set and ultra-fast compile-times, which means its feasible to write . Ironically not many people know Jai, or have access to it, but hopefully this changes soon when the language is publically released, in the meantime we hope Prizm is useful in its binary form.
-
-It is not a general `.obj` model viewer.
-
 ### Loading .obj Files
 
 Hot-reloading
