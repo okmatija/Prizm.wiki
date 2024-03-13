@@ -15,17 +15,39 @@ These are discussed in detail in the following sub-sections.
 * Files and directories can be loaded into Prizm using drag and drop or by passing arguments to the Prizm executable via the command-line (the wildcard `*` is supported and matches any sequence of characters).
 * Loading directories will open a popup where you can select which files in the directory should be loaded. When a directory is loaded it will (by default) auto-load any newly created or modified file, this enables a handy workflow where Prizm monitors and loads files in the directory where your C++ program writes files.
 * Loaded items are added under an appropriate folder name to the item list window in the top left. The checkbox to the left of the filename indicates visibility.
-* Files which have changed on disk since they were loaded are marked with an asterisk and changed visible items can be reloaded with  F5  or via the item context menu accessible via RMB on the item name.
+* Files are given a color by hashing the fully pathed filename which helps differentiate files and make them easier to track across sessions
+* Files which have changed on disk since they were loaded are marked with an asterisk and changed visible items can be reloaded with  F5  or via the item context menu accessible via **`RMB`** on the item name.
 * Only .obj  files are supported. We attempt to handle errors in the obj file gracefully while reporting errors/warnings in the [Console](#Console commands), details can be found in the "Release Notes" section accessible via Help in the menu bar.
 * You can try loading the examples in the `Prizm/shapes/` folder. Alternatively you load preset shapes which are baked into the executable using `Tools > Create`.
 * Prizm can work with large (250MB+) files representing scanned geometry which cause some other viewers to crash or load extremely slowly.
 
+### Camera Controls
+
+Camera interactions should be as fast and helpful require minimal fiddling to look at what you want to see
+
+* Use **`RMB`** to orbit the camera, **`MMB`** to pan the camera and **`scroll`** to zoom the camera "into the cursor", this is a convenient default but by using **`Shift-scroll`** instead you can zoom into the current orbit position.
+* The camera orbit position can be set using **`Ctrl RMB`** and will be located at the intersection of a view ray and the scene, or a nearby vertex if the ray misses.
+* Pressing **`f`** will toggle the camera between focussing on the selected items and all the visible items.
+* The camera UI in the top right has buttons to set the camera to look along the given world axes, adjust the near/far clipping planes and rotate the camera around the selected alternative rotation axis. Holding **`Ctrl RMB`** rotates around this alternative axis.
+
 ### Inspecting .obj Files
 
-Camera mouse controls
-Focussing
-Clipping sphere
-Shortcuts for render modes
+When debugging an algorithm it’s often helpful/necessary to inspect many different shapes at the same time, Prizm implements features which aim to make this as easy as possible.
+
+* You can sweep drag **`LMB`** over item visibility checkboxes to quickly turn them on/off. By holding **`Ctrl LMB`** while you do this only the item under the cursor will be visible and by holding **`Shift LMB`** the camera will also update to keep the focussed item on the screen.
+* Items can be selected by clicking **`LMB`** on the item name. When an item is selected various pieces of state can be modified/inspected in the "Details" section.
+* **`Ctrl a`** selects/deselects all loaded items, **`Shift a`** selects/deselects all visible items and **`Alt a`** complements the current item selection. When a multiple items are selected any state changes made via the "Details" section will be applied to each item in turn.
+* The ribbon buttons at the bottom centre of the the screen make cyclic edits to all currently selected items, each button also has a corresponding shortcut, for example pressing **`l`** will cycle the line thickness rendering. The ribbon button behaviours are explained in their tooltips.
+* Hovering the name of a visible item in the item list will cause it to flash white and render above other items making it easy to find in the viewport
+
+It often happens that only a small region of a given geometry is interesting to look at for the purposes of debugging. Prizm has some features related to clipping which make it quick and easy to focus on a subset of a shape
+
+* **Clipping slabs**. It is possible to create up to three clipping slabs which are planes with a range of distances from the plane in which geometry will be visible. The plane normals are defaulted to the axes directions and the ranges default to fully enclose the item bounding box. The ranges and normals can be edited per-item via the item context menu.
+* **Clipping spheres**. These are more useful than clipping slabs because they are implemented with a more streamlined UX, by holding  Shift  and clicking with  LMB  on an item a clipping sphere centered at the view ray/item intersection is created and the radius is set by the subsequent mouse motion. After setting a sphere it is helpful to press f to focus the camera on the clipped result. It is also handy to create a new sphere centered on a part of the shape now revealed by the previous clip.
+* If you get into a situation where the entire shape is accidentally clipped you can use  c  to toggle the clipping shapes, and then  f  to re-focus the camera.
+* If multiple items are selected (using  Ctrl-a  you can toggle selection on all visible items) you can set the same clipping sphere on all of them by seeding the sphere on one of the items in the set can be edited for all those items at once.
+
+
 
 
 ### Creating .obj files
