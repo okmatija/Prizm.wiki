@@ -72,7 +72,7 @@ Prizm has a header-only C++ API for writing .obj files with Prism-specific exten
 
 Prizm has a console which is used to display messages which inform the user about what it’s doing as well as enabling the user to run commands that help with debugging
 
-* The console can be toggled with ` (backtick) and closed with **`Esc`** . The console will popup automatically when an error message (e.g., if a file cannot be loaded) is reported but otherwise it needs to be toggled manually.
+* The console can be toggled with **\`** (backtick) and closed with **`Esc`** . The console will popup automatically when an error message (e.g., if a file cannot be loaded) is reported but otherwise it needs to be toggled manually.
 * The console supports tab-completion for command names. When command is unique pressing tab will display the command documentation.
 * Commands are invoked with their name followed by space separated arguments, there are no parentheses delimiting arguments or commas separating them. Items are referenced by integers which are shown in the item list prefixed with a  #  (Note the # is not written in command). Commands attempt to report useful error messages.
 * If you have access to the Jai compiler you can add console commands by writing a regular Jai procedures and adding a `@RegisterCommand` [note](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#notes), see the examples in [commands.jai](https://github.com/okmatija/Prizm/blob/master/source/console/commands.jai). Any comments using immediately above the function definition will be extracted and displayed as documentation in the console.
