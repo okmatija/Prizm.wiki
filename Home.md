@@ -113,16 +113,16 @@ This tool is intended to be hackable and compiled from source as you use it. So 
 2. Compile using: `jai first.jai - release`
 
 3. Select the following then do `RMB > 7-zip > Add to archive...`, use the naming convention `Prizm_X.Y.Z_Platform_Architecture` and set the archive format to zip
-    api/
-    shapes/
-    Prizm.exe
-    SDL2.dll
+    `api/`
+    `shapes/`
+    `Prizm.exe`
+    `SDL2.dll`
 
 4. Test the release
-    a. Unzip the release zip and launch Prizm.exe
+    a. Unzip the release zip and launch `Prizm.exe`
     b. Test all the files in the shapes/ folder load correctly
     c. Test a large obj file (>200MB) file
-    d. Test the C++ API works by calling the Prizm::documentation and Prizm::DocumentationForUnreal functions
+    d. Test the C++ API works by calling the `Prizm::documentation` and `Prizm::DocumentationForUnreal` functions
 
 5. Use the GitHub UI to complete the release: Upload the release zip and copy the new section in the changelog to the description and set the git tag
 
