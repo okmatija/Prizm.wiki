@@ -72,20 +72,17 @@ Prizm has a header-only C++ API for writing .obj files with Prism-specific exten
 
 Prizm has a console which is used to display messages which inform the user about what it’s doing as well as enabling the user to run commands that help with debugging
 
-* The console can be toggled with **\`** (backtick) and closed with **`Esc`** . The console will popup automatically when an error message (e.g., if a file cannot be loaded) is reported but otherwise it needs to be toggled manually.
-* The console supports tab-completion for command names. When command is unique pressing tab will display the command documentation.
-* Commands are invoked with their name followed by space separated arguments, there are no parentheses delimiting arguments or commas separating them. Items are referenced by integers which are shown in the item list prefixed with a  #  (Note the # is not written in command). Commands attempt to report useful error messages.
-* If you have access to the Jai compiler you can add console commands by writing a regular Jai procedures and adding a `@RegisterCommand` [note](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#notes), see the examples in [commands.jai](https://github.com/okmatija/Prizm/blob/master/source/console/commands.jai). Any comments using immediately above the function definition will be extracted and displayed as documentation in the console.
+* The console can be toggled with **\`** (backtick) and closed with **`Esc`** . The console will popup automatically when an error message is reported (e.g., if a file cannot be loaded) but otherwise it needs to be toggled manually.
+* The console supports tab-completion for command names, when the name is unique pressing tab will display the command documentation.
+* Commands are invoked with their name followed by space separated arguments, there are no parentheses delimiting arguments or commas separating them. Items are referenced by integers shown in the item list prefixed with a `#` (Note the # is not written in command arguments).
+* If you have access to the Jai compiler you can add console commands by writing a regular Jai procedures and adding a `@RegisterCommand` [note](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#notes), see the examples in [commands.jai](https://github.com/okmatija/Prizm/blob/master/source/console/commands.jai). Any comments immediately above the function definition will be extracted and displayed as documentation in the console.  When writing commands, try to make sure they report useful error messages.
 
 ### Tips/Tricks
 
-Window resizing
-Window transparency + Debugger
-
-Mimic embedded application workflows via auto-reloading, window manipulation, obj authoring API and color initialization features. Reference the README here too
-
-TODO Make sure to mention the things mentioned in the README.md RE alternatives to embedding the program. i) files can be automatically reloaded when they change so you can see updates as you step through your program, ii) the Prizm window can also be made transparent and always on top so you can see the updates with side-by-side windows on with one window on top of the other (useful on laptops/small screens), iii) colors are selected based on filenames .  Also, by being a standalone program reading files on the file system makes it easy to use it in all of your projects
-
+* Use **`Alt LMB`** to click/drag the center of the window (anywhere within middle 50%) to move the Prism window.
+* Use **`Alt LMB`** to click/drag near the edge of the window (anywhere within the 25% or a border) to resize the Prizm window.
+* Start Prizm passing the `--AlwaysOnTop` option on the command line and use the unfocussed window opacity option located under `View > Window Settings` to implement a useful workflow where you are able to step through in your debugger while (re)loading any generated obj files. You could also put your debugger and Prizm side-by-side in your window manager but the opacity trick is useful for small screens e.g., when working on a laptop.
+* You can click on the Prism icon in the top left of the window menu bar to cycle through various colors, this can be useful if you have multiple instances of Prizm running with different data loaded in each one.  You can also set the color via the command line using the `--Red`, `--Green`, `--Blue` or `--Black` options.
 
 # Contributing
 
