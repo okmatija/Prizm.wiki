@@ -1,5 +1,3 @@
-# Manual
-
 TODO Make sure to mention the things mentioned in the README.md RE alternatives to embedding the program. i) files can be automatically reloaded when they change so you can see updates as you step through your program, ii) the Prizm window can also be made transparent and always on top so you can see the updates with side-by-side windows on with one window on top of the other (useful on laptops/small screens), iii) colors are selected based on filenames .  Also, by being a standalone program reading files on the file system makes it easy to use it in all of your projects
 
 
