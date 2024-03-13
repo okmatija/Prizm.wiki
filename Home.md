@@ -55,9 +55,18 @@ It often happens that only a small region of a given geometry is interesting to 
 The C++ API is conveniently accessed/configured via the UI and a button copies required #includes to your clipboard, absolute paths are used so that if you're using Prizm with a project with a  cannot forget to remove your debug code your
 
 
-### Annotations
+### Annotations and labels
 
 The annotation feature is implemented by parsing comments in the `.obj` file, carefully designed to be compatible with the obj file format
+
+For some debugging problems it’s necessary to carefully implement triangle connectivity or vertex positions, to help with this Prizm implements features related to labels and annotations. 
+
+* Vertex/Element labels are indices or coordinates and can be made cycled by pressing **`i`** or **`x`** respectively or via the corresponding ribbon buttons.
+* Obj file comments placed at the start of the file are parsed into a block/header annotation which is added to the tooltip that appears when the filename is hovered. This is useful to record a comment explaining the geometry stored in a particular file.  This behaviour is off by default but can be enabled via `File > Preferences > Item List > Show Header Annotation Tooltips`.
+* Obj file comments placed on the same line as vertex/segment/triangle declarations (i.e., lines starting with v, l, or f) create _annotations_.
+Annotations are tabulated under `Details > Annotations` and pressing the **`Focus`** button will position the camera orbit on the vertex/element centroid and will zoom in on it. When you write a .obj file you can add annotations to a specific vertex/element where you detect a problem, and then use the focus buttons to quickly locate that annotation in Prizm.
+* Obj file comments which start with `#!` are _command annotations_ and can be used to execute console commands when the file is loaded in Prizm. This is discussed in detail 
+* All labels and annotations can be removed by pressing **`z`**.
 
 ### Console commands
 
