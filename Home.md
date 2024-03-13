@@ -47,15 +47,6 @@ It often happens that only a small region of a given geometry is interesting to 
 * If you get into a situation where the entire shape is accidentally clipped you can use **`c`**  to toggle the clipping shapes, and then **`f`** to re-focus the camera.
 * If multiple items are selected you can set the same clipping sphere on all of them by seeding the sphere on one of the items in the set can be edited for all those items at once.
 
-### `Prizm.h`
-
-Prizm has a header-only C++ API for writing .obj files with Prism-specific extensions i.e., vertex/element/header/command annotations. The API is conveniently accessed and configured via the UI under `Prism > Tools > API > C++`. The `Copy #include API` button copies the required `#include`s to your clipboard, absolute paths are used so that if you're using Prizm with a project with a CI/CD pipeline this will fail if you accidently check in your debugging code (the pipeline should fail to compile on your remote build machine because it won't be able to find the Prism API headers).
-
-* The API has functions to write geometry in plain .obj format (based on http://paulbourke.net/dataformats/obj/) as well as functions to write Prism-specific extensions e.g., annotations and command annotations. See the `Prism::documentation()` function for more info
-* The API can be configured to be usable with small standalone projects in which case the it will only depend on the C++ STL (future work could remove this)
-* The API optionally supports working with Unreal data types and module dependencies are optional (e.g., API functions using types/headers from the GeometryCore module can be excluded if you want to use the API in a module which doesn't depend on GeometryCore)
-
-
 ### Annotations and labels
 
 The annotation feature is implemented by parsing comments in the `.obj` file, carefully designed to be compatible with the obj file format
@@ -69,11 +60,22 @@ Annotations are tabulated under `Details > Annotations` and pressing the **`Focu
 * Obj file comments which start with `#!` on a newline are _command annotations_ (this syntax is inspired by the "hashbang" character sequence used to introduce an interpreter directive on Unix). Command annotations allow you specify Prizm console commands, with arguments, which should be executed immediately after an the obj file has been loaded. Command annotations provide a convenient way to configure the item display settings and save you a few clicks. For more details see the `command` and `documentation` functions in the [`Prizm.h`](https://github.com/okmatija/Prizm/blob/master/api/cpp/Prizm.h).
 * All labels and annotations can be removed by pressing **`z`**.
 
+### `Prizm.h`
+
+Prizm has a header-only C++ API for writing .obj files with Prism-specific extensions i.e., vertex/element/header/command annotations. The API is conveniently accessed and configured via the UI under `Prism > Tools > API > C++`. The `Copy #include API` button copies the required `#include`s to your clipboard, absolute paths are used so that if you're using Prizm with a project with a CI/CD pipeline this will fail if you accidently check in your debugging code (the pipeline should fail to compile on your remote build machine because it won't be able to find the Prism API headers).
+
+* The API has functions to write geometry in plain .obj format (based on http://paulbourke.net/dataformats/obj/) as well as functions to write Prism-specific extensions e.g., annotations and command annotations. See the `Prism::documentation()` function for more info
+* The API can be configured to be usable with small standalone projects in which case the it will only depend on the C++ STL (future work could remove this)
+* The API optionally supports working with Unreal data types and module dependencies are optional (e.g., API functions using types/headers from the GeometryCore module can be excluded if you want to use the API in a module which doesn't depend on GeometryCore)
+
 ### Console commands
 
- by tagging functions with a `@RegisterCommand` [note](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#notes).
+Prizm has a console which is used to display messages which inform the user about what it’s doing as well as enabling the user to run commands that help with debugging
 
- Mention it collects documentation
+* The console can be toggled with **`** (backtick) and closed with **`Esc`** . The console will popup automatically when an error message (e.g., if a file cannot be loaded) is reported but otherwise it needs to be toggled manually.
+* The console supports tab-completion for command names. When command is unique pressing tab will display the command documentation.
+* Commands are invoked with their name followed by space separated arguments, there are no parentheses delimiting arguments or commas separating them. Items are referenced by integers which are shown in the item list prefixed with a  #  (Note the # is not written in command). Commands attempt to report useful error messages.
+* If you have access to the Jai compiler you can add console commands by writing a regular Jai procedures and adding a `@RegisterCommand` [note](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#notes), see the examples in [commands.jai](https://github.com/okmatija/Prizm/blob/master/source/console/commands.jai). Any comments using immediately above the function definition will be extracted and displayed as documentation in the console.
 
 ### Tips/Tricks
 
