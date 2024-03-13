@@ -8,8 +8,6 @@ TLDR; brief feature summary:
 * Use console commands to process loaded geometry to help you figure out more complicated bugs
 * Use a convenient obj writing API to log .obj files from anywhere in your C++ program
 
-These are discussed in detail in the following sub-sections.
-
 ### Loading .obj Files
 
 * Files and directories can be loaded into Prizm using drag and drop or by passing arguments to the Prizm executable via the command-line (the wildcard `*` is supported and matches any sequence of characters).
