@@ -47,7 +47,7 @@ It often happens that only a small region of a given geometry is interesting to 
 * If you get into a situation where the entire shape is accidentally clipped you can use **`c`**  to toggle the clipping shapes, and then **`f`** to re-focus the camera.
 * If multiple items are selected you can set the same clipping sphere on all of them by seeding the sphere on one of the items in the set can be edited for all those items at once.
 
-### C++ API `Prizm.h`
+### `Prizm.h`
 
 Prizm has a header-only C++ API for writing .obj files with Prism-specific extensions i.e., vertex/element/header/command annotations. The API is conveniently accessed and configured via the UI under `Prism > Tools > API > C++` and the `Copy #include API` button copies the required `#include`s to your clipboard, absolute paths are used so that if you're using Prizm with a project with a CI/CD pipeline this will fail if you accidently check in your debugging code (the pipeline should fail to compile on your remote build machine because it won't be able to find the Prism API headers).
 
