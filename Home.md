@@ -1,5 +1,7 @@
 # Prizm
 
+![Prizm 0.8.0 Screenshot](https://github.com/okmatija/Prizm/docs/Prizm_0.8.0.png)
+
 Prizm is a tool for debugging computational geometry algorithms using a simple workflow:
 
 1. Write debug files using the [obj format](https://paulbourke.net/dataformats/obj/)
