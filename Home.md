@@ -55,7 +55,7 @@ Mimic embedded application workflows via auto-reloading, window manipulation, ob
 
 # Contributing
 
-Prizm supports annotations by making comments in .obj files semantically significant, this should be the only way we extend other formats, it would be annoying for users if we encourage them to write data to the file that would make it not loadable in other viewers
+Prizm supports annotations by making comments in .obj files semantically significant, this should be the only way we extend the format i.e., do not add features that encourage users to generate .obj files for Prizm which are not loadable in other viewers
 
 ### Coding style
 
