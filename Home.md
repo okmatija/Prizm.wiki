@@ -15,48 +15,46 @@
 * Loaded items are added under an appropriate folder name to the item list window in the top left. The checkbox to the left of the filename indicates visibility
 * Files are given a color by hashing the fully pathed filename which helps differentiate files and make them easier to track across sessions
 * Files which have changed on disk since they were loaded are marked with an asterisk and changed visible items can be reloaded with **`F5`**
-* Only .obj  files are supported. We attempt to handle errors in the obj file gracefully while reporting errors/warnings in the [Console](#Console commands), details can be found in the "Release Notes" section accessible via Help in the menu bar
-* You can try loading the examples in the `Prizm/shapes/` folder. Alternatively you load preset shapes which are baked into the executable using `Tools > Create`
+* Only .obj  files are supported. We attempt to handle errors in the obj file gracefully while reporting errors/warnings in the Console
 * Prizm can work with large (250MB+) files representing scanned geometry which cause some other viewers to crash or load extremely slowly
 
 ### Camera Controls
 
-Camera interactions should be as fast and helpful require minimal fiddling to look at what you want to see
+Camera interactions should be fast and require minimal fiddling to look at what you want.
 
-* Use **`RMB`** to orbit the camera, **`MMB`** to pan the camera and **`scroll`** to zoom the camera "into the cursor", this is a convenient default but by using **`Shift scroll`** instead you can zoom into the current orbit position.
+* Use **`RMB`** to orbit the camera, **`MMB`** to pan the camera and **`scroll`** to zoom the camera "into the cursor"
+* If you prefer the more common, but IMO less convenient behaviour where zooming moves toward the current fixed orbit position, you can use **`Shift scroll`** instead
 * The camera orbit position can be set using **`Ctrl RMB`** and will be located at the intersection of a view ray and the scene, or a nearby vertex if the ray misses.
 * Pressing **`f`** will toggle the camera between focussing on the selected items and all the visible items.
-* The camera UI in the top right has buttons to set the camera to look along the given world axes, adjust the near/far clipping planes and rotate the camera around the selected alternative rotation axis. Holding **`Ctrl RMB`** rotates around this alternative axis.
+* The camera UI in the top right has buttons to set the camera to look along the given world axes, adjust the near/far clipping planes and rotate the camera around the selected alternative rotation axis.
 
 ### Inspecting .obj Files
 
 When debugging an algorithm it’s often helpful/necessary to inspect many different shapes at the same time, Prizm implements features which aim to make this as easy as possible.
 
 * You can sweep drag **`LMB`** over item visibility checkboxes to quickly turn them on/off. By holding **`Ctrl LMB`** while you do this only the item under the cursor will be visible and by holding **`Shift LMB`** the camera will also update to keep the focussed item on the screen.
-* Items can be selected by clicking **`LMB`** on the item name. When an item is selected various pieces of state can be modified/inspected in the `Details` section.
+* Items can be selected by clicking **`LMB`** on the item in the viewport, or the item name in the item list. When an item is selected various pieces of state can be modified/inspected in the "Details" section.
 * **`Ctrl a`** selects/deselects all loaded items, **`Shift a`** selects/deselects all visible items and **`Alt a`** complements the current item selection. When a multiple items are selected any state changes made via the "Details" section will be applied to each item in turn.
-* The ribbon buttons at the bottom centre of the the screen make cyclic edits to all currently selected items, each button also has a corresponding shortcut, for example pressing **`l`** will cycle the line thickness rendering. The ribbon button behaviours are explained in their tooltips.
-* Hovering the name of a visible item in the item list will cause it to flash white and render above other items making it easy to find in the viewport
+* The ribbon buttons at the bottom centre of the the screen make cyclic edits to all currently selected items. Each button also has a corresponding shortcut, for example pressing **`l`** will cycle the line thickness rendering. The ribbon button behaviours are explained in their tooltips.
+* Hovering the name of a visible item in the item list will cause it to flash white and render above other items to make it easy to find in the viewport
 
 It often happens that only a small region of a given geometry is interesting to look at for the purposes of debugging. Prizm has some features related to clipping which make it quick and easy to focus on a subset of a shape
 
-* **Clipping slabs**. It is possible to create up to three clipping slabs which are planes with a range of distances from the plane in which geometry will be visible. The plane normals are defaulted to the axes directions and the ranges default to fully enclose the item bounding box. The ranges and normals can be edited under `Details > Clipping`.
-* **Clipping spheres**. These are more useful than clipping slabs because they are implemented with a more streamlined UX, by holding **`Shift`** and clicking with **`LMB`** on an item a clipping sphere centered at the view ray/item intersection is created and the radius is set by the subsequent mouse motion. After setting a sphere it is helpful to press **`f`** to focus the camera on the clipped result.  It is also handy to create a new sphere centered on a part of the shape now revealed by the previous clip.
-* If you get into a situation where the entire shape is accidentally clipped you can use **`c`**  to toggle the clipping shapes, and then **`f`** to re-focus the camera.
+* **Clipping spheres**. By holding **`Shift`** and clicking with **`LMB`** on an item a clipping sphere centered at the view ray/item intersection is created and the radius is set by the subsequent mouse motion. After setting a sphere it is helpful to press **`f`** to focus the camera on the clipped result.  It is also handy to create a new sphere centered on a part of the shape now revealed by the previous clip.
+* **Clipping slabs**. These are less convenient than clipping spheres since they can only be edited via the UI. Up to three clipping slabs can be created, which are defined as planes with a range of distances from the plane in which geometry will be visible. The plane normals are initialized to the X/Y/Z axis directions and the distance ranges are initialized to fully enclose the item bounding box. The ranges and normals can be edited under "Details > Clipping".
+* If you get into a situation where the entire shape is accidentally clipped you can use **`c`** keybind to toggle the clipping shapes, and then use **`f`** to re-focus the camera.
 * If multiple items are selected you can set the same clipping sphere on all of them by seeding the sphere on one of the items in the set can be edited for all those items at once.
 
 ### Annotations and labels
 
-The annotation feature is implemented by parsing comments in the `.obj` file, carefully designed to be compatible with the obj file format
+Many mesh processing algorithms require careful manipulation of indices/interpolation of positions, Prizm can help you find bugs in such code by visualizing indices/coordinates as text in the viewport. In other cases it can be helpful to associate and visualize arbitrary text with point/segment/triangle elements of the obj file in Prizm these are called _annotations_. Annotations are specified in the `.obj` file as the text following an obj comment. 
 
-For some debugging problems it’s necessary to carefully implement triangle connectivity or vertex positions, to help with this Prizm implements features related to labels and annotations. 
-
-* Vertex/Element labels are indices or coordinates and can be made cycled by pressing **`i`** or **`x`** respectively or via the corresponding ribbon buttons.
-* Obj file comments placed at the start of the file are parsed into a block/header annotation which is added to the tooltip that appears when the filename is hovered. This is useful to record a comment explaining the geometry stored in a particular file.  This behaviour is off by default but can be enabled via `File > Preferences > Item List > Show Header Annotation Tooltips`.
+* Vertex/Element labels are indices or coordinates and can be made cycled by pressing **`i`** or **`x`** respectively or via the corresponding ribbon buttons
 * Obj file comments placed on the same line as vertex/segment/triangle declarations (i.e., lines starting with v, l, or f) create _annotations_.
-Annotations are tabulated under `Details > Annotations` and pressing the **`Focus`** button will position the camera orbit on the vertex/element centroid and will zoom in on it. When you write a .obj file you can add annotations to a specific vertex/element where you detect a problem, and then use the focus buttons to quickly locate that annotation in Prizm.
-* Obj file comments which start with `#!` on a newline are _command annotations_ (this syntax is inspired by the "hashbang" character sequence used to introduce an interpreter directive on Unix). Command annotations allow you specify Prizm console commands, with arguments, which should be executed immediately after an the obj file has been loaded. Command annotations provide a convenient way to configure the item display settings and save you a few clicks. For more details see the `command` and `documentation` functions in the [`Prizm.h`](https://github.com/okmatija/Prizm/blob/master/api/cpp/Prizm.h).
-* All labels and annotations can be removed by pressing **`z`**.
+Annotations are tabulated under `Details > Annotations` and pressing the **`Focus`** button will position the camera orbit on the vertex/element centroid and will zoom in on it. When you write a .obj file you can add annotations to a specific vertex/element where you detect a problem, and then use the focus buttons to quickly locate that annotation in Prizm
+* Obj file comments which start with `#!` on a newline are _command annotations_ (this syntax is inspired by the "hashbang" character sequence used to introduce an interpreter directive on Unix). Command annotations allow you specify Prizm console commands, with arguments, which should be executed immediately after an the obj file has been loaded. Command annotations provide a convenient way to configure the item display settings and save you a few clicks. For more details see the `command` and `documentation` functions in the [`Prizm.h`](https://github.com/okmatija/Prizm/blob/master/api/cpp/Prizm.h)
+* Obj file comments placed at the start of the file are parsed into a block/header annotation which is added to the tooltip that appears when the filename is hovered. This is useful to record a comment explaining the geometry stored in a particular file.  This behaviour is off by default but can be enabled via `File > Preferences > Item List > Show Header Annotation Tooltips`
+* All labels and annotations can be hidden in the viewport by pressing **`z`**
 
 ### `Prizm.h`
 
@@ -77,10 +75,12 @@ Prizm has a console which is used to display messages which inform the user abou
 
 ### Tips/Tricks
 
+* If you don't have any .obj files lying around you can try loading the examples in the `Prizm/shapes/` folder. Alternatively you load preset shapes which are baked into the executable using `Tools > Create`
 * Use **`Alt LMB`** to click/drag the center of the window (anywhere within middle 50%) to move the Prism window.
 * Use **`Alt LMB`** to click/drag near the edge of the window (anywhere within the 25% or a border) to resize the Prizm window.
 * Start Prizm passing the `--AlwaysOnTop` option on the command line and use the unfocussed window opacity option located under `View > Window Settings` to implement a useful workflow where you are able to step through in your debugger while (re)loading any generated obj files. You could also put your debugger and Prizm side-by-side in your window manager but the opacity trick is useful for small screens e.g., when working on a laptop.
 * You can click on the Prism icon in the top left of the window menu bar to cycle through various colors, this can be useful if you have multiple instances of Prizm running with different data loaded in each one.  You can also set the color via the command line using the `--Red`, `--Green`, `--Blue` or `--Black` options.
+
 
 # Contributing
 
