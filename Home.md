@@ -117,7 +117,7 @@ This tool is intended to be hackable and compiled from source as you use it. So 
 
 2. Compile using: `jai first.jai - release`
 
-3. Select the following then do `RMB > 7-zip > Add to archive...`, use the naming convention `Prizm_X.Y.Z_Platform_Architecture` and set the archive format and zip the following:  `api/`, `shapes/`, `Prizm.exe`, `SDL2.dll`
+3. Zip the following:  `api/`, `shapes/`, `Prizm.exe`, `SDL2.dll` into an archive named using a convention like `Prizm-X.Y.Z-Windows-x86_64.zip`
 
 4. Test the release
     * Unzip the release zip and launch `Prizm.exe`
