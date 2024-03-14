@@ -59,7 +59,7 @@ Many algorithms require careful manipulation of indices and positions, Prizm can
 
 ### Console commands
 
-Prizm has a console which displays information/error messages as well as enabling the user to run commands that help with debugging
+Prizm has a console which displays information/error messages and allows users to run commands that help with debugging
 
 * The console can be toggled with **\`** (backtick) and closed with **`Esc`**
 * The console will appear automatically when an error message is reported (e.g., if a file cannot be loaded) but otherwise it needs to be toggled manually.
@@ -67,9 +67,7 @@ Prizm has a console which displays information/error messages as well as enablin
 * The console supports tab-completion for command names and when the name is unique pressing tab will display the command documentation.
 * If you have access to the Jai compiler you can add console commands by writing a regular Jai procedures and adding a `@RegisterCommand` [note](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#notes). Any comments immediately above the function definition will be extracted and displayed as documentation in the console.  When writing commands, try to make sure they report useful error messages.  See [commands.jai](https://github.com/okmatija/Prizm/blob/master/source/console/commands.jai) for examples
 
-When users load files in Prizm often the first thing they do is configure various rendering settings.  This configuration is usually done via the UI but most things can also be configured via console commands (e.g., use `set_edges_width` to enable triangle edge rendering) which is is particularly usefulin combination with Prizm's _command annotations_ feature.  Command annotations allow you execute console commands immediately after an the obj file has been loaded, they are specified in the obj file on lines that look like this: `#! command_name arg1 arg2` (this syntax is inspired by the "hashbang" character sequence used to introduce an interpreter directive on Unix).  A workflow which has been handy in some cases is to write console commands that do processing specific to the problem your are currently debugging, and then call them automatically via command annotations written to your debug files.  
-
-For more details on command annotations, see the `command` and `documentation` functions in the [`Prizm.h`](https://github.com/okmatija/Prizm/blob/master/api/cpp/Prizm.h) file.
+When users load files in Prizm often the first thing they do is configure various rendering settings.  This configuration is usually done via the UI but most things can also be configured via console commands (e.g., use `set_edges_width` to enable triangle edge rendering) which is is particularly usefulin combination with Prizm's _command annotations_ feature.  Command annotations allow you execute console commands immediately after an the obj file has been loaded, they are specified in the obj file on lines that look like this: `#! command_name arg1 arg2` (this syntax is inspired by the "hashbang" character sequence used to introduce an interpreter directive on Unix).  A workflow which has been handy in some cases is to write console commands that do processing specific to the problem your are currently debugging, and then call them automatically via command annotations written to your debug files. For more details on command annotations, see the `command` and `documentation` functions in the [`Prizm.h`](https://github.com/okmatija/Prizm/blob/master/api/cpp/Prizm.h) file.
 
 ### `Prizm.h`
 
