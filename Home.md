@@ -65,7 +65,7 @@ Many algorithms require careful manipulation of indices and positions, Prizm can
 * Vertex index/positions labels can be cycled by pressing **`x`** or by clicking the corresponding ribbon button
 * Annotations can be toggled by pressing **`a`** or by clicking the corresponding ribbon button
 * All viewport labels and annotations can be cleared by pressing **`z`**
-* Annotations can be viewed in a table via "Details > Annotations", the **`Focus`** button will position the camera orbit on the annotated vertex/element centroid and will zoom in on it. When you write a .obj file you can add annotations to a specific vertex/element where you detect a problem, and then use the focus buttons to quickly locate that annotation in Prizm
+* Annotations can be viewed in a table via "Details > Annotations", the "Focus" button will position the camera orbit on the annotated vertex/element centroid and will zoom in on it. When you write a .obj file you can add annotations to a specific vertex/element where you detect a problem, and then use the focus buttons to quickly locate that annotation in Prizm
 
 ### Command Annotations
 
@@ -73,7 +73,7 @@ When users load files in Prizm often the first thing they do is configure variou
 
 ### C++ API, `Prizm.h`
 
-Prizm has a header-only C++ API for writing .obj files with Prism-specific extensions i.e., vertex/element/header/command annotations. The API is conveniently accessed and configured via the UI under "Prism > Tools > API > C++". The `Copy #include API` button copies the required `#include`s to your clipboard, absolute paths are used so that if you're using Prizm with a project with a CI/CD pipeline this will fail if you accidently check in your debugging code (the pipeline should fail to compile on your remote build machine because it won't be able to find the Prism API headers).
+Prizm has a header-only C++ API for writing .obj files with Prism-specific extensions i.e., vertex/element/header/command annotations. The API is conveniently accessed and configured via the UI under "Prism > Tools > API > C++". The "Copy #include API" button copies the required `#include`s to your clipboard, absolute paths are used so that if you're using Prizm with a project with a CI/CD pipeline this will fail if you accidently check in your debugging code (the pipeline should fail to compile on your remote build machine because it won't be able to find the Prism API headers).
 
 * The API has functions to write geometry in plain .obj format (based on http://paulbourke.net/dataformats/obj/) as well as functions to write Prism-specific extensions e.g., annotations and command annotations. See the `Prism::documentation()` function for more info
 * The API can be configured to be usable with small standalone projects in which case the it will only depend on the C++ STL (future work could remove this)
