@@ -45,29 +45,31 @@ It often happens that only a small region of a given geometry is interesting to 
 * If you get into a situation where the entire shape is accidentally clipped you can use **`c`** keybind to toggle the clipping shapes, and then use **`f`** to re-focus the camera.
 * If multiple items are selected you can set the same clipping sphere on all of them by seeding the sphere on one of the items in the set can be edited for all those items at once.
 
-### Annotations and labels
+### Annotations and labelling
 
-Many mesh processing algorithms require careful manipulation of indices/interpolation of positions, Prizm can help you find bugs in such code by visualizing indices/coordinates as text in the viewport. In other cases it can be helpful to associate and visualize arbitrary text next to point/segment/triangle elements, in Prizm these are called _annotations_ and they are specified in the `.obj` file by extracting the text in an obj comment. See [cube.obj](https://github.com/okmatija/Prizm/blob/master/shapes/cube.obj) for an example of an annotated obj file.
+Many algorithms require careful manipulation of indices and positions, Prizm can help you find bugs in such code by visualizing indices/coordinates as text in the viewport. In other cases it can be helpful to associate and visualize text next to point/segment/triangle elements, in Prizm these are called _annotations_ and they are specified in the `.obj` file via obj comments. See [cube.obj](https://github.com/okmatija/Prizm/blob/master/shapes/cube.obj) for an example of an annotated obj file.
 
-* Obj file comments placed on the same line as vertex/segment/triangle declarations (i.e., lines starting with v, l, or f) create annotations.
-Annotations are tabulated under `Details > Annotations` and pressing the **`Focus`** button will position the camera orbit on the vertex/element centroid and will zoom in on it. When you write a .obj file you can add annotations to a specific vertex/element where you detect a problem, and then use the focus buttons to quickly locate that annotation in Prizm
-* Obj file comments placed at the start of the file are parsed into a block/header annotation which is added to the tooltip that appears when the filename is hovered. This is useful to record a comment explaining the geometry stored in a particular file.  This behaviour is off by default but can be enabled via `File > Preferences > Item List > Show Header Annotation Tooltips`
+* Obj comments placed on the same line as vertex/segment/triangle declarations (i.e., lines starting with `v`, `l`, or `f` directives) create annotations.
+* Obj comments placed at the start of the file are parsed into a block/header annotation which is added to the tooltip that appears when the filename is hovered. This is useful to record a comment explaining the geometry stored in a particular file.  This behaviour is off by default but can be enabled via `File > Preferences > Item List > Show Header Annotation Tooltips`
 * Element index labels can be toggled by pressing **`i`** or by clicking the corresponding ribbon button
 * Vertex index/positions labels can be cycled by pressing **`x`** or by clicking the corresponding ribbon button
 * Annotations can be toggled by pressing **`a`** or by clicking the corresponding ribbon button
 * All viewport labels and annotations can be cleared by pressing **`z`**
+* Annotations can be viewed in a table via `Details > Annotations`, the **`Focus`** button will position the camera orbit on the annotated vertex/element centroid and will zoom in on it. When you write a .obj file you can add annotations to a specific vertex/element where you detect a problem, and then use the focus buttons to quickly locate that annotation in Prizm
 
 ### Console commands
 
-Prizm has a console which is used to display messages which inform the user about what it’s doing as well as enabling the user to run commands that help with debugging
+Prizm has a console which displays information/error messages as well as enabling the user to run commands that help with debugging
 
-* The console can be toggled with **\`** (backtick) and closed with **`Esc`** . The console will popup automatically when an error message is reported (e.g., if a file cannot be loaded) but otherwise it needs to be toggled manually.
-* The console supports tab-completion for command names, when the name is unique pressing tab will display the command documentation.
-* Commands are invoked with their name followed by space separated arguments, there are no parentheses delimiting arguments or commas separating them. Items are referenced by integers shown in the item list prefixed with a `#` (Note the # is not written in command arguments).
-* If you have access to the Jai compiler you can add console commands by writing a regular Jai procedures and adding a `@RegisterCommand` [note](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#notes), see the examples in [commands.jai](https://github.com/okmatija/Prizm/blob/master/source/console/commands.jai). Any comments immediately above the function definition will be extracted and displayed as documentation in the console.  When writing commands, try to make sure they report useful error messages.
+* The console can be toggled with **\`** (backtick) and closed with **`Esc`**
+* The console will appear automatically when an error message is reported (e.g., if a file cannot be loaded) but otherwise it needs to be toggled manually.
+* Console commands are invoked with their name followed by space separated arguments, there are no parentheses delimiting arguments or commas separating them. Items are referenced by integers shown in the item list prefixed with a `#` (Note the # is not written in command arguments).
+* The console supports tab-completion for command names and when the name is unique pressing tab will display the command documentation.
+* If you have access to the Jai compiler you can add console commands by writing a regular Jai procedures and adding a `@RegisterCommand` [note](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#notes). Any comments immediately above the function definition will be extracted and displayed as documentation in the console.  When writing commands, try to make sure they report useful error messages.  See [commands.jai](https://github.com/okmatija/Prizm/blob/master/source/console/commands.jai) for examples
 
-Prizm has console commands which can be used to modify various rendering settings and it can be annoying
-Obj file comments which start with `#!` on a newline are _command annotations_ (this syntax is inspired by the "hashbang" character sequence used to introduce an interpreter directive on Unix). Command annotations allow you specify Prizm console commands, with arguments, which should be executed immediately after an the obj file has been loaded. Command annotations provide a convenient way to configure the item display settings and save you a few clicks. For more details see the `command` and `documentation` functions in the [`Prizm.h`](https://github.com/okmatija/Prizm/blob/master/api/cpp/Prizm.h)
+When users load files in Prizm often the first thing they do is configure various rendering settings.  This configuration is usually done via the UI but most things can also be configured via console commands (e.g., use `set_edges_width` to enable triangle edge rendering) which is is particularly usefulin combination with Prizm's _command annotations_ feature.  Command annotations allow you execute console commands immediately after an the obj file has been loaded, they are specified in the obj file on lines that look like this: `#! command_name arg1 arg2` (this syntax is inspired by the "hashbang" character sequence used to introduce an interpreter directive on Unix).  A workflow which has been handy in some cases is to write console commands that do processing specific to the problem your are currently debugging, and then call them automatically via command annotations written to your debug files.  
+
+For more details on command annotations, see the `command` and `documentation` functions in the [`Prizm.h`](https://github.com/okmatija/Prizm/blob/master/api/cpp/Prizm.h) file.
 
 ### `Prizm.h`
 
@@ -88,23 +90,22 @@ Prizm has a header-only C++ API for writing .obj files with Prism-specific exten
 
 # Contributing
 
-Prizm supports annotations by making comments in .obj files semantically significant, this should be the only way we extend the format i.e., do not add features that encourage users to generate .obj files for Prizm which are not loadable in other viewers.  The coding style is non-dogmatic but sticking to the following conventions would be appreciated
+The coding style is non-dogmatic but sticking to the following conventions would be appreciated.
 
-- Using a single space between an identifier and the :: or : and don't use backslashes in identifiers. This convention is intended to make searching easier. If explicit types are used use single spaces ie : Type =
-- But to improve readability avoid using := for assignments unless the type can be trivially inferred from the context (unfortunately there is a lot of code that doesn't do this, but it can be gradually fixed). Note that with explicit types its a bit harder to search for declarations (unless you also know the type)
+- Using a single space between an identifier and the `::` or `:` and don't use backslashes in identifiers. This convention is intended to make searching easier. If explicit types are used use single spaces ie `: Type =`
+- But to improve readability avoid using `:=` for assignments unless the type can be trivially inferred from the context (unfortunately there is a lot of code that doesn't do this, but it can be gradually fixed). Note that with explicit types its a bit harder to search for declarations (unless you also know the type)
 - When you implement a feature adding a comment explaining the user-facing motivation for it next to the implementation is useful, so that we are not tempted to remove an obscure looking feature because we forgot why it was useful. Perhaps start such comments with "Feature documentation:"
-- Naming convention: function_names, Structs_And_Types, MacroNames, COMPILE_TIME_CONSTANTS (including enum names)
-- Naming convention: Use _model/_world postfix for geometry in model/world space
-- Consider using a g_ prefix for global variables
-- Consider using a t_ prefix for variables in temporary storage e.g., functions returning strings in temporary storage, or maybe _t postfix for functions returning results in temporary storage
-- Consider a naming convention init_Type_Name makes it easier to find the function?
-- Consider a naming convention new_Type_Name for functions which internally call New(Type_Name) and init_Type_Name
-- Consider a naming convention make_Type_Name for functions which return a copy of a struct?
-- init(thing : *Thing)/deinit(thing : *Thing) functions should work on stack instances as well as values on the head. Hence they shouldn't call free. Look up what New does (allocate, init, cast?), we want a placement new type thing
-- Consider using `thing_kind` for `enum` variables, `thing_type` for `Type` variables and `thing` otherwise
+- Naming convention: `function_names`, `Structs_And_Types`, `MacroNames`, `COMPILE_TIME_CONSTANTS` (including enum names)
+- Naming convention: Use `_model`, `_world` or `_screen` postfix for geometry in model/world/screen space
+- Consider using a `g_` prefix for global variables
+- Consider using a `t_` prefix for variables in temporary storage e.g., functions returning strings in temporary storage, or maybe `_t` postfix for functions returning results in temporary storage
+- Consider a naming convention `init_Type`/`new_Type` (allocate and init)/`make_Type`(return a copy) makes it easier to find the function? Or perhaps a `type_init`, `type_deinit`, `type_operation` convention is better, its more consistent with `array_add` etc.
+- `init(thing : *Thing)`/`deinit(thing : *Thing)` functions should work on stack instances as well as values on the heap and hence they shouldn't call `free`?
+- Consider using `thing_kind` for `enum` variables, `thing_type` for `Type` variables and `thing` for everything else
 - When you rename a function, particularly a console command, search all .jai and .obj files for the name so you can fix all the references, we think good, unambiguous user documentation is important!
 - Don't indent line with the case keyword in a switch statement (`if ==`), but do indent the case body, this makes the switch statement indent in a similar way to if-else statements
 
+Prizm should not encourage the user to generate .obj files that do not load in other viewers, so any extensions should work via obj comments, perhaps as a post processing step invoked via a command annotation.
 
 # Release process
 
@@ -114,23 +115,19 @@ This tool is intended to be hackable and compiled from source as you use it. So 
 
 2. Compile using: `jai first.jai - release`
 
-3. Select the following then do `RMB > 7-zip > Add to archive...`, use the naming convention `Prizm_X.Y.Z_Platform_Architecture` and set the archive format to zip
-    `api/`
-    `shapes/`
-    `Prizm.exe`
-    `SDL2.dll`
+3. Select the following then do `RMB > 7-zip > Add to archive...`, use the naming convention `Prizm_X.Y.Z_Platform_Architecture` and set the archive format and zip the following:  `api/`, `shapes/`, `Prizm.exe`, `SDL2.dll`
 
 4. Test the release
-    a. Unzip the release zip and launch `Prizm.exe`
-    b. Test all the files in the shapes/ folder load correctly
-    c. Test a large obj file (>200MB) file
-    d. Test the C++ API works by calling the `Prizm::documentation` and `Prizm::DocumentationForUnreal` functions
+    * Unzip the release zip and launch `Prizm.exe`
+    * Test all the files in the shapes/ folder load correctly
+    * Test a large obj file (>200MB) file
+    * Test the C++ API works by calling the `Prizm::documentation` and `Prizm::DocumentationForUnreal` functions
 
 5. Use the GitHub UI to complete the release: Upload the release zip and copy the new section in the changelog to the description and set the git tag
 
 6. Post a release message:
-    a. Write a changelog summary with a SCREENSHOT
-    b. Post the zip in a followup message on the thread
-    c. Post the full changelog in a further followup
+    * Write a changelog summary with a SCREENSHOT
+    * Post the zip in a followup message on the thread
+    * Post the full changelog in a further followup
 
 Note: Delete tags using: `git tag --delete vNNN && git push --delete origin vNNN`
