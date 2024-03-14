@@ -8,7 +8,7 @@
 * Use console commands to process loaded geometry to help you figure out more complicated bugs
 * Use a convenient obj writing API to log .obj files from anywhere in your C++ program
 
-### Loading .obj Files
+### Loading Data
 
 * Files and directories can be loaded into Prizm using drag and drop or by passing arguments to the Prizm executable via the command-line (the wildcard `*` is supported and matches any sequence of characters)
 * Prizm can work with large (250MB+) files representing scanned geometry which cause some other viewers to crash or load extremely slowly
@@ -28,7 +28,7 @@ Camera interactions should be fast and require minimal fiddling to look at what 
 * Pressing **`f`** will toggle the camera between focussing on the selected items and all the visible items.
 * The camera UI in the top right has buttons to set the camera to look along the given world axes, adjust the near/far clipping planes and rotate the camera around the selected alternative rotation axis.
 
-### Inspecting .obj Files
+### Inspecting Data
 
 When debugging an algorithm it’s often helpful/necessary to inspect many different shapes at the same time, Prizm implements features which aim to make this as easy as possible.
 
@@ -45,33 +45,35 @@ It often happens that only a small region of a given geometry is interesting to 
 * If you get into a situation where the entire shape is accidentally clipped you can use **`c`** keybind to toggle the clipping shapes, and then use **`f`** to re-focus the camera.
 * If multiple items are selected you can set the same clipping sphere on all of them by seeding the sphere on one of the items in the set can be edited for all those items at once.
 
-### Annotations and labelling
+### Console Commands
+
+Prizm has a console which displays information/error messages and allows users to run commands the configure/process loaded obj files
+
+* The console can be toggled with **\`** (backtick) and closed with **`Esc`**
+* Console commands are invoked with their name followed by space separated arguments, there are no parentheses delimiting arguments or commas separating them. Items are referenced by integers shown in the item list prefixed with a # but note that the # is not written in command arguments
+* The console supports tab-completion for command names and when the name is unique pressing tab will display the command documentation.
+* If you have access to the Jai compiler you can add console commands by writing a regular Jai procedures and adding a `@RegisterCommand` [note](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#notes). Any comments immediately above the function definition will be extracted and displayed as documentation in the console.  See [commands.jai](https://github.com/okmatija/Prizm/blob/master/source/console/commands.jai) for examples
+* The console will appear automatically when an error message is reported (e.g., if a file cannot be loaded) but otherwise it needs to be toggled manually.  When writing commands, try to make sure they report useful error messages.
+
+### Labelling and Annotations
 
 Many algorithms require careful manipulation of indices and positions, Prizm can help you find bugs in such code by visualizing indices/coordinates as text in the viewport. In other cases it can be helpful to associate and visualize text next to point/segment/triangle elements, in Prizm these are called _annotations_ and they are specified in the `.obj` file via obj comments. See [cube.obj](https://github.com/okmatija/Prizm/blob/master/shapes/cube.obj) for an example of an annotated obj file.
 
 * Obj comments placed on the same line as vertex/segment/triangle declarations (i.e., lines starting with `v`, `l`, or `f` directives) create annotations.
-* Obj comments placed at the start of the file are parsed into a block/header annotation which is added to the tooltip that appears when the filename is hovered. This is useful to record a comment explaining the geometry stored in a particular file.  This behaviour is off by default but can be enabled via `File > Preferences > Item List > Show Header Annotation Tooltips`
+* Obj comments placed at the start of the file are parsed into a block/header annotation which is added to the tooltip that appears when the filename is hovered. This is useful to record a comment explaining the geometry stored in a particular file.  This behaviour is off by default but can be enabled via "File > Preferences > Item List > Show Header Annotation Tooltips"
 * Element index labels can be toggled by pressing **`i`** or by clicking the corresponding ribbon button
 * Vertex index/positions labels can be cycled by pressing **`x`** or by clicking the corresponding ribbon button
 * Annotations can be toggled by pressing **`a`** or by clicking the corresponding ribbon button
 * All viewport labels and annotations can be cleared by pressing **`z`**
-* Annotations can be viewed in a table via `Details > Annotations`, the **`Focus`** button will position the camera orbit on the annotated vertex/element centroid and will zoom in on it. When you write a .obj file you can add annotations to a specific vertex/element where you detect a problem, and then use the focus buttons to quickly locate that annotation in Prizm
+* Annotations can be viewed in a table via "Details > Annotations", the **`Focus`** button will position the camera orbit on the annotated vertex/element centroid and will zoom in on it. When you write a .obj file you can add annotations to a specific vertex/element where you detect a problem, and then use the focus buttons to quickly locate that annotation in Prizm
 
-### Console commands
+### Command Annotations
 
-Prizm has a console which displays information/error messages and allows users to run commands that help with debugging
+When users load files in Prizm often the first thing they do is configure various rendering settings.  This configuration is usually done via the UI but most things can also be configured via console commands (e.g., use `set_edges_width` to enable triangle edge rendering), this is particularly useful in combination with Prizm's _command annotations_ feature.  Command annotations allow you execute console commands immediately after an the obj file has been loaded, they are specified in the obj file on lines that look like this: `#! command_name arg1 arg2` (this syntax is inspired by the "hashbang" character sequence used to introduce an interpreter directive on Unix).  A workflow which has been handy in some cases is to write console commands that do processing specific to the problem your are currently debugging, and then call them automatically via command annotations written to your debug files. For more details on command annotations, see the `command` and `documentation` functions in the [`Prizm.h`](https://github.com/okmatija/Prizm/blob/master/api/cpp/Prizm.h) file.
 
-* The console can be toggled with **\`** (backtick) and closed with **`Esc`**
-* The console will appear automatically when an error message is reported (e.g., if a file cannot be loaded) but otherwise it needs to be toggled manually.
-* Console commands are invoked with their name followed by space separated arguments, there are no parentheses delimiting arguments or commas separating them. Items are referenced by integers shown in the item list prefixed with a `#` (Note the # is not written in command arguments).
-* The console supports tab-completion for command names and when the name is unique pressing tab will display the command documentation.
-* If you have access to the Jai compiler you can add console commands by writing a regular Jai procedures and adding a `@RegisterCommand` [note](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#notes). Any comments immediately above the function definition will be extracted and displayed as documentation in the console.  When writing commands, try to make sure they report useful error messages.  See [commands.jai](https://github.com/okmatija/Prizm/blob/master/source/console/commands.jai) for examples
+### C++ API, `Prizm.h`
 
-When users load files in Prizm often the first thing they do is configure various rendering settings.  This configuration is usually done via the UI but most things can also be configured via console commands (e.g., use `set_edges_width` to enable triangle edge rendering) which is is particularly usefulin combination with Prizm's _command annotations_ feature.  Command annotations allow you execute console commands immediately after an the obj file has been loaded, they are specified in the obj file on lines that look like this: `#! command_name arg1 arg2` (this syntax is inspired by the "hashbang" character sequence used to introduce an interpreter directive on Unix).  A workflow which has been handy in some cases is to write console commands that do processing specific to the problem your are currently debugging, and then call them automatically via command annotations written to your debug files. For more details on command annotations, see the `command` and `documentation` functions in the [`Prizm.h`](https://github.com/okmatija/Prizm/blob/master/api/cpp/Prizm.h) file.
-
-### `Prizm.h`
-
-Prizm has a header-only C++ API for writing .obj files with Prism-specific extensions i.e., vertex/element/header/command annotations. The API is conveniently accessed and configured via the UI under `Prism > Tools > API > C++`. The `Copy #include API` button copies the required `#include`s to your clipboard, absolute paths are used so that if you're using Prizm with a project with a CI/CD pipeline this will fail if you accidently check in your debugging code (the pipeline should fail to compile on your remote build machine because it won't be able to find the Prism API headers).
+Prizm has a header-only C++ API for writing .obj files with Prism-specific extensions i.e., vertex/element/header/command annotations. The API is conveniently accessed and configured via the UI under "Prism > Tools > API > C++". The `Copy #include API` button copies the required `#include`s to your clipboard, absolute paths are used so that if you're using Prizm with a project with a CI/CD pipeline this will fail if you accidently check in your debugging code (the pipeline should fail to compile on your remote build machine because it won't be able to find the Prism API headers).
 
 * The API has functions to write geometry in plain .obj format (based on http://paulbourke.net/dataformats/obj/) as well as functions to write Prism-specific extensions e.g., annotations and command annotations. See the `Prism::documentation()` function for more info
 * The API can be configured to be usable with small standalone projects in which case the it will only depend on the C++ STL (future work could remove this)
@@ -79,10 +81,10 @@ Prizm has a header-only C++ API for writing .obj files with Prism-specific exten
 
 ### Tips/Tricks
 
-* If you don't have any .obj files lying around you can try loading the examples in the `Prizm/shapes/` folder. Alternatively you load preset shapes which are baked into the executable using `Tools > Create`
+* If you don't have any .obj files lying around you can try loading the examples in the `Prizm/shapes/` folder. Alternatively you load preset shapes which are baked into the executable using "Tools > Create"
 * Use **`Alt LMB`** to click/drag the center of the window (anywhere within middle 50%) to move the Prism window.
 * Use **`Alt LMB`** to click/drag near the edge of the window (anywhere within the 25% or a border) to resize the Prizm window.
-* Start Prizm passing the `--AlwaysOnTop` option on the command line and use the unfocussed window opacity option located under `View > Window Settings` to implement a useful workflow where you are able to step through in your debugger while (re)loading any generated obj files. You could also put your debugger and Prizm side-by-side in your window manager but the opacity trick is useful for small screens e.g., when working on a laptop.
+* Start Prizm passing the `--AlwaysOnTop` option on the command line and use the unfocussed window opacity option located under "View > Window Settings" to implement a useful workflow where you are able to step through in your debugger while (re)loading any generated obj files. You could also put your debugger and Prizm side-by-side in your window manager but the opacity trick is useful for small screens e.g., when working on a laptop.
 * You can click on the Prism icon in the top left of the window menu bar to cycle through various colors, this can be useful if you have multiple instances of Prizm running with different data loaded in each one.  You can also set the color via the command line using the `--Red`, `--Green`, `--Blue` or `--Black` options.
 
 
@@ -105,7 +107,7 @@ The coding style is non-dogmatic but sticking to the following conventions would
 
 Prizm should not encourage the user to generate .obj files that do not load in other viewers, so any extensions should work via obj comments, perhaps as a post processing step invoked via a command annotation.
 
-# Release process
+# Release Process
 
 This tool is intended to be hackable and compiled from source as you use it. So it doesn't really make sense to release binaries, however, this is what we do while Jai is in closed beta:
 
