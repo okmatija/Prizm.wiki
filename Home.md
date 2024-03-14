@@ -38,10 +38,12 @@ When debugging an algorithm it’s often helpful/necessary to inspect many diffe
 * The ribbon buttons at the bottom centre of the the screen make cyclic edits to all currently selected items. Each button also has a corresponding shortcut, for example pressing **`l`** will cycle the line thickness rendering. The ribbon button behaviours are explained in their tooltips.
 * Hovering the name of a visible item in the item list will cause it to flash white and render above other items to make it easy to find in the viewport
 
-It often happens that only a small region of a given geometry is interesting to look at for the purposes of debugging. Prizm has some features related to clipping which make it quick and easy to focus on a subset of a shape
+### Clipping
 
-* **Clipping spheres**. By holding **`Shift`** and clicking with **`LMB`** on an item a clipping sphere centered at the view ray/item intersection is created and the radius is set by the subsequent mouse motion. After setting a sphere it is helpful to press **`f`** to focus the camera on the clipped result.  It is also handy to create a new sphere centered on a part of the shape now revealed by the previous clip.
-* **Clipping slabs**. These are less convenient than clipping spheres since they can only be edited via the UI. Up to three clipping slabs can be created, which are defined as planes with a range of distances from the plane in which geometry will be visible. The plane normals are initialized to the X/Y/Z axis directions and the distance ranges are initialized to fully enclose the item bounding box. The ranges and normals can be edited under "Details > Clipping".
+It often happens that only a small region of a given geometry is interesting to look at for the purposes of debugging. Prizm has some features related to clipping which make it quick and easy to focus on a subset of a shape:
+
+* _Clipping spheres_. By holding **`Shift`** and clicking with **`LMB`** on an item a clipping sphere centered at the view ray/item intersection is created and the radius is set by the subsequent mouse motion. After setting a sphere it is helpful to press **`f`** to focus the camera on the clipped result.  It is also handy to create a new sphere centered on a part of the shape now revealed by the previous clip.
+* _Clipping slabs_. These are less convenient than clipping spheres since they can only be edited via the UI. Up to three clipping slabs can be created, which are defined as planes with a range of distances from the plane in which geometry will be visible. The plane normals are initialized to the X/Y/Z axis directions and the distance ranges are initialized to fully enclose the item bounding box. The ranges and normals can be edited under "Details > Clipping".
 * If you get into a situation where the entire shape is accidentally clipped you can use **`c`** keybind to toggle the clipping shapes, and then use **`f`** to re-focus the camera.
 * If multiple items are selected you can set the same clipping sphere on all of them by seeding the sphere on one of the items in the set can be edited for all those items at once.
 
