@@ -127,9 +127,6 @@ This tool is intended to be hackable and compiled from source as you use it. So 
 
 5. Use the GitHub UI to complete the release: Upload the release zip and copy the new section in the changelog to the description and set the git tag
 
-6. Post a release message:
-    * Write a changelog summary with a SCREENSHOT
-    * Post the zip in a followup message on the thread
-    * Post the full changelog in a further followup
+6. Post a release message: Start a thread with a changelog summary and screenshot if relevant, post the zip in a followup message and post the full changelog for the new version in another followup message.
 
 Note: Delete tags using: `git tag --delete vNNN && git push --delete origin vNNN`
