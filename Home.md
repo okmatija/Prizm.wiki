@@ -1,6 +1,6 @@
 # Features
 
-### TLDR; Feature Summary
+### TLDR;
 
 * Load `.obj` geometry from files/folders via drag/drop or via the command line
 * Identify bugs in your algorithms by inspecting geometry using a UI designed to help you work quickly
