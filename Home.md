@@ -95,15 +95,13 @@ Prizm has a header-only C++ API for writing .obj files with Prism-specific exten
 The coding style is non-dogmatic but sticking to the following conventions would be appreciated.
 
 - Using a single space between an identifier and the `::` or `:` and don't use backslashes in identifiers. This convention is intended to make searching easier. If explicit types are used use single spaces ie `: Type =`
-- But to improve readability avoid using `:=` for assignments unless the type can be trivially inferred from the context (unfortunately there is a lot of code that doesn't do this, but it can be gradually fixed). Note that with explicit types its a bit harder to search for declarations (unless you also know the type)
-- When you implement a feature adding a comment explaining the user-facing motivation for it next to the implementation is useful, so that we are not tempted to remove an obscure looking feature because we forgot why it was useful. Perhaps start such comments with "Feature documentation:"
-- Naming convention: `function_names`, `Structs_And_Types`, `MacroNames`, `COMPILE_TIME_CONSTANTS` (including enum names)
-- Naming convention: Use `_model`, `_world` or `_screen` postfix for geometry in model/world/screen space
-- Consider using a `g_` prefix for global variables
-- Consider using a `t_` prefix for variables in temporary storage e.g., functions returning strings in temporary storage, or maybe `_t` postfix for functions returning results in temporary storage
-- Consider a naming convention `init_Type`/`new_Type` (allocate and init)/`make_Type`(return a copy) makes it easier to find the function? Or perhaps a `type_init`, `type_deinit`, `type_operation` convention is better, its more consistent with `array_add` etc.
+- To improve readability avoid using `:=` for assignments unless the type can be trivially inferred from the context (unfortunately there is a lot of code that doesn't do this, but it can be gradually fixed). Note that with explicit types its a bit harder to search for declarations (unless you also know the type)
+- When you implement a feature adding a comment explaining the user-facing motivation for it next to the implementation is useful, so that we are not tempted to remove an obscure looking feature because we forgot why it was useful. Consider starting such comments with "Feature documentation:"
+- Use the following naming convention: `function_names`, `Structs_And_Types`, `MacroNames`, `COMPILE_TIME_CONSTANTS` (including enum names)
+- Consider using these naming convention: `_model`/`_world`/`_screen` postfix for geometry in model/world/screen space, `g_` prefix for global variables and `t_` prefix for variables in temporary storage (e.g., functions returning strings in temporary storage). Consider using a `_t` postfix for functions returning results in temporary storage
+- Consider using naming conventions like `init_Type`/`new_Type` (allocate and init)/`make_Type`(return a copy) to make it easier to find the function? Or perhaps a `type_init`, `type_deinit`, `type_operation` is better since its more consistent with `array_add` etc.
+- Consider using naming conventions like `thing_kind` for `enum` variables, `thing_type` for `Type` variables and `thing` for everything else
 - `init(thing : *Thing)`/`deinit(thing : *Thing)` functions should work on stack instances as well as values on the heap and hence they shouldn't call `free`?
-- Consider using `thing_kind` for `enum` variables, `thing_type` for `Type` variables and `thing` for everything else
 - When you rename a function, particularly a console command, search all .jai and .obj files for the name so you can fix all the references, we think good, unambiguous user documentation is important!
 - Don't indent line with the case keyword in a switch statement (`if ==`), but do indent the case body, this makes the switch statement indent in a similar way to if-else statements
 
