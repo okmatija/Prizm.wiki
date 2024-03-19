@@ -2,12 +2,16 @@
 
 ### TLDR;
 
+The following video demos most of the major features, the timestamps in the feature explanations in the following sections refer to this video
+
 * Load `.obj` geometry from files/folders via drag/drop or via the command line
 * Identify bugs in your algorithms by inspecting geometry using a UI designed to help you work quickly
 * Attach text annotations to points/segments/triangles and view them in the Prizm to help you debug
 * Use console commands to process loaded geometry to help you figure out more complicated bugs
 * Use a convenient obj writing API to log .obj files from anywhere in your C++ program
 * For real-time support you can join the [discord](https://discord.gg/zxKqvwmXNs)
+
+[Prism-0.9.0-Demo.webm](https://github.com/okmatija/Prizm/assets/1313794/b75f39c1-34c5-4f1a-a2ec-395b6bcd4ce7)
 
 ### Loading Data
 
