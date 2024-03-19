@@ -115,18 +115,17 @@ This tool is intended to be hackable and compiled from source as you use it. So 
 
 1. Update `changelog.jai` with the release date. Update `EXPECTED_COMPILER_VERSION_INFO`
 
-2. Compile using: `jai first.jai - release`
+2. Compile using: `jai first.jai - shipping`, this will build the release executable, set the icon (windows only) and create the .zip file with the correct name.
 
-3. Zip the following:  `api/`, `shapes/`, `Prizm.exe`, `SDL2.dll` into an archive named using a convention like `Prizm-X.Y.Z-Windows-x86_64.zip`
-
-4. Test the release
-    * Unzip the release zip and launch `Prizm.exe`
-    * Test all the files in the shapes/ folder load correctly
+3. Test the release
+    * Unzip the zip and launch the Prizm executable
+    * Test all the files in the `shapes/` folder load correctly
     * Test a large obj file (>200MB) file
     * Test the C++ API works by calling the `Prizm::documentation` and `Prizm::DocumentationForUnreal` functions
 
-5. Use the GitHub UI to complete the release: Upload the release zip and copy the new section in the changelog to the description and set the git tag
+4. Use the GitHub UI to complete the release:
+    * Upload the release zip for windows and linux (currently you need to run step 2. on both operating systems)
+    * Copy the new section in the changelog to the description, name the tag vX.Y.Z
+    * Press the release button and run `git pull` in your repos to get the generated tag
 
-6. Post a release message: Start a thread with a changelog summary and screenshot if relevant, post the zip in a followup message and post the full changelog for the new version in another followup message.
-
-Note: Delete tags using: `git tag --delete vNNN && git push --delete origin vNNN`
+5. [optional]. Post a release message: Start a thread with a changelog summary and screenshot if relevant, post the zip in a followup message and post the full changelog for the new version in another followup message.
