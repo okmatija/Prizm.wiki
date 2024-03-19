@@ -7,6 +7,7 @@
 * Attach text annotations to points/segments/triangles and view them in the Prizm to help you debug
 * Use console commands to process loaded geometry to help you figure out more complicated bugs
 * Use a convenient obj writing API to log .obj files from anywhere in your C++ program
+* For real-time support you can join the [discord](https://discord.gg/zxKqvwmXNs)
 
 ### Loading Data
 
