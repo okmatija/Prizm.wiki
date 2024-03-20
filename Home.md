@@ -39,7 +39,7 @@ When debugging an algorithm it’s often helpful/necessary to inspect many diffe
 
 * You can sweep drag **`LMB`** over item visibility checkboxes to quickly turn them on/off. By holding **`Ctrl LMB`** while you do this only the item under the cursor will be visible and by holding **`Shift LMB`** the camera will also update to keep the focussed item on the screen.
 * Items can be selected by clicking **`LMB`** on the item in the viewport, or the item name in the item list. When an item is selected various pieces of state can be modified/inspected in the "Details" section.
-* **`Ctrl a`** selects/deselects all loaded items, **`Shift a`** selects/deselects all visible items and **`Alt a`** complements the current item selection. When a multiple items are selected any state changes made via the "Details" section will be applied to each item in turn.
+* **`Ctrl a`** selects/deselects all loaded items, **`Shift a`** selects/deselects all visible items and **`Alt a`** complements the current item selection. When multiple items are selected any state changes made via the "Details" section will be applied to each item in turn.
 * The ribbon buttons at the bottom centre of the the screen make cyclic edits to all currently selected items. Each button also has a corresponding shortcut, for example pressing **`l`** will cycle the line thickness rendering. The ribbon button behaviours are explained in their tooltips.
 * Hovering the name of a visible item in the item list will cause it to flash white and render above other items to make it easy to find in the viewport
 
