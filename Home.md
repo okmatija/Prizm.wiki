@@ -4,9 +4,13 @@ Here are a few videos demonstrating Prizm's main features, the videos cover most
 
 ### Basic Features
 
+This video covers: loading files, camera controls, changing settings on single items, changing settings on multiple selected items, inspecting many files in various ways
+
 [Prism-0.9.1-Demo1.webm](https://github.com/okmatija/Prizm/assets/1313794/61ccb435-d997-4c00-aa74-6b1f05a68757)
 
 ### Console Commands and Clipping
+
+This video inspects a file logged by buggy mesh boolean code. It covers the useful "sphere clipping" feature, console commands for finding open boundaries, perturbing vertices and locating triangles by index.
 
 [Prism-0.9.1-Demo3.webm](https://github.com/okmatija/Prizm/assets/1313794/578f3cf3-c9f9-4327-838e-5f4ad284774e)
 
