@@ -8,7 +8,7 @@ Here are a few videos demonstrating Prizm's main features, the videos cover most
 
 ### Console Commands and Clipping
 
-[Prism-0.9.0-Demo.webm](https://github.com/okmatija/Prizm/assets/1313794/b75f39c1-34c5-4f1a-a2ec-395b6bcd4ce7)
+[Prism-0.9.1-Demo3.webm](https://github.com/okmatija/Prizm/assets/1313794/578f3cf3-c9f9-4327-838e-5f4ad284774e)
 
 ### Labelling and Annotations
 
