@@ -16,7 +16,7 @@ Here are a few videos demonstrating Prizm's main features, the videos cover most
 
 ### Prizm Window Tips
 
-_Note: In this demo the "Demo Mode" text in the top center which indicating the mouse/keyboard presses is not correct when resizing/repositioning the Prizm window, it says "Alt" but it should say "Alt LMB" as these operations are triggered by dragging LMB clicks while holding the Alt key_
+_Note: In the follwing video the "Demo Mode" text in the top center which indicating the mouse/keyboard presses is not correct when resizing/repositioning the Prizm window. The text says "Alt" but it should say "Alt LMB" as these operations are triggered by dragging LMB clicks while holding the Alt key_
 
 [Prism-0.9.0-Demo.webm](https://github.com/okmatija/Prizm/assets/1313794/b75f39c1-34c5-4f1a-a2ec-395b6bcd4ce7)
 
