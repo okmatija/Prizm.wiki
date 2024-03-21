@@ -39,7 +39,7 @@ The following video demos most of the major features.
 * Attach text annotations to points/segments/triangles and view them in the Prizm to help you debug.
 * Use console commands to process loaded geometry to help you figure out more complicated bugs.
 * Use a convenient obj writing API to log .obj files from anywhere in your C++ program.
-* For real-time support you can join the [Discord].(https://discord.gg/zxKqvwmXNs)
+* For real-time support you can join the [Discord](https://discord.gg/zxKqvwmXNs).
 
 ### Loading Data
 
@@ -91,7 +91,7 @@ Prizm has a console which displays information/error messages and allows users t
 
 ### Labelling and Annotations
 
-Many algorithms require careful manipulation of indices and positions, Prizm can help you find bugs in such code by visualizing indices/coordinates as text in the viewport. In other cases it can be helpful to associate and visualize text next to point/segment/triangle elements, in Prizm these are called _annotations_ and they are specified in the `.obj` file via obj comments. See [cube.obj](https://github.com/okmatija/Prizm/blob/master/shapes/cube.obj) for an example of an annotated obj file.
+Many algorithms require careful manipulation of indices and positions, Prizm can help you find bugs in such code by visualizing indices/coordinates as text in the viewport. In other cases it can be helpful to associate and visualize text next to point/segment/triangle elements, in Prizm these are called _annotations_ and they are specified in the `.obj` file via obj comments. See [Demo.obj](https://github.com/okmatija/Prizm/blob/master/shapes/Demo.obj) for an example of an annotated obj file.
 
 * Obj comments placed on the same line as vertex/segment/triangle declarations (i.e., lines starting with `v`, `l`, or `f` directives) create annotations.
 * Obj comments placed at the start of the file are parsed into a block/header annotation which is added to the tooltip that appears when the filename is hovered. This is useful to record a comment explaining the geometry stored in a particular file.  This behaviour is off by default but can be enabled via "File > Preferences > Item List > Show Header Annotation Tooltips".
