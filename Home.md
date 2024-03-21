@@ -20,7 +20,7 @@ _Note: In the follwing video the "Demo Mode" text in the top center which indica
 
 [Prism-0.9.0-Demo.webm](https://github.com/okmatija/Prizm/assets/1313794/b75f39c1-34c5-4f1a-a2ec-395b6bcd4ce7)
 
-# Features
+# Features Overview
 
 ### TLDR;
 
