@@ -6,7 +6,7 @@ Here are a few videos demonstrating Prizm's main features, the videos cover most
 
 [Prism-0.9.0-Demo.webm](https://github.com/okmatija/Prizm/assets/1313794/b75f39c1-34c5-4f1a-a2ec-395b6bcd4ce7)
 
-### Annotations and (Auto-)Reloading
+### Annotations and Hot-loading
 
 [Prism-0.9.0-Demo.webm](https://github.com/okmatija/Prizm/assets/1313794/b75f39c1-34c5-4f1a-a2ec-395b6bcd4ce7)
 
