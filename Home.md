@@ -10,11 +10,11 @@ Here are a few videos demonstrating Prizm's main features, the videos cover most
 
 [Prism-0.9.0-Demo.webm](https://github.com/okmatija/Prizm/assets/1313794/b75f39c1-34c5-4f1a-a2ec-395b6bcd4ce7)
 
-### Annotations
+### Labelling and Annotations
 
 [Prism-0.9.0-Demo.webm](https://github.com/okmatija/Prizm/assets/1313794/b75f39c1-34c5-4f1a-a2ec-395b6bcd4ce7)
 
-### Prizm Window Tips
+### Window Manipulation
 
 _Note: In the follwing video the "Demo Mode" text in the top center which indicating the mouse/keyboard presses is not correct when resizing/repositioning the Prizm window. The text says "Alt" but it should say "Alt LMB" as these operations are triggered by dragging LMB clicks while holding the Alt key_
 
