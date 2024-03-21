@@ -6,11 +6,11 @@ Here are a few videos demonstrating Prizm's main features, the videos cover most
 
 [Prism-0.9.1-Demo1.webm](https://github.com/okmatija/Prizm/assets/1313794/61ccb435-d997-4c00-aa74-6b1f05a68757)
 
-### Annotations and Hot-loading
+### Console Commands and Clipping
 
 [Prism-0.9.0-Demo.webm](https://github.com/okmatija/Prizm/assets/1313794/b75f39c1-34c5-4f1a-a2ec-395b6bcd4ce7)
 
-### Console Commands and Clipping
+### Annotations
 
 [Prism-0.9.0-Demo.webm](https://github.com/okmatija/Prizm/assets/1313794/b75f39c1-34c5-4f1a-a2ec-395b6bcd4ce7)
 
