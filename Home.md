@@ -14,11 +14,11 @@ Here are a few videos demonstrating Prizm's main features, the videos cover most
 
 [Prism-0.9.1-Demo2.webm](https://github.com/okmatija/Prizm/assets/1313794/0a9199f0-5f7d-4b68-b647-271f5258c3f0)
 
-### Window Manipulation
+### Window Manipulation and Hot-Reloading
 
-_Note: In the follwing video the "Demo Mode" text in the top center which indicating the mouse/keyboard presses is not correct when resizing/repositioning the Prizm window. The text says "Alt" but it should say "Alt LMB" as these operations are triggered by dragging LMB clicks while holding the Alt key_
+[Prism-0.9.1-Demo4.webm](https://github.com/okmatija/Prizm/assets/1313794/db4a4316-2b7a-4383-96dd-e7174e5dbb5d)
 
-[Prism-0.9.0-Demo.webm](https://github.com/okmatija/Prizm/assets/1313794/b75f39c1-34c5-4f1a-a2ec-395b6bcd4ce7)
+_Note: There is a minor bug with the text indicating the mouse/keyboard presses in this video: when resizing/repositioning the Prizm window the text is "Alt" but it should be "Alt LMB" since these operations are triggered by dragging LMB clicks while holding Alt_
 
 # Features Overview
 
