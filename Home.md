@@ -22,6 +22,8 @@ This video covers: annotations (string data) associated with obj files/elements/
 
 ### Window Manipulation and Hot-Reloading
 
+This video covers: quickly moving/resizing the Prizm window without pixel perfect cursor positioning on the window border/menu bar, adjusting window opacity and changing the Prizm logo color to help you identify datasets loaded in different instances of Prizm.
+
 [Prism-0.9.1-Demo4.webm](https://github.com/okmatija/Prizm/assets/1313794/db4a4316-2b7a-4383-96dd-e7174e5dbb5d)
 
 _Note: There is a minor bug with the text indicating the mouse/keyboard presses in this video: when resizing/repositioning the Prizm window the text is "Alt" but it should be "Alt LMB" since these operations are triggered by dragging LMB clicks while holding Alt_
