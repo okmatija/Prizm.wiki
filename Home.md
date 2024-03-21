@@ -16,6 +16,8 @@ This video inspects a file logged by buggy mesh boolean code. It covers the usef
 
 ### Labelling and Annotations
 
+This video covers: annotations (string data) associated with obj files/elements/vertices, how annotations can be visualized/stylized in the viewport, how console commands can be executed when a file is loaded, how label format can be tweaked e.g., to inspect precise coordinate data.
+
 [Prism-0.9.1-Demo2.webm](https://github.com/okmatija/Prizm/assets/1313794/0a9199f0-5f7d-4b68-b647-271f5258c3f0)
 
 ### Window Manipulation and Hot-Reloading
