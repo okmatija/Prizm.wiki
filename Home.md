@@ -114,7 +114,13 @@ Prizm has a header-only C++ API for writing .obj files with Prism-specific exten
 * You can click on the Prism icon in the top left of the window menu bar to cycle through various colors, this can be useful if you have multiple instances of Prizm running with different data loaded in each one.  You can also set the color via the command line using the `--Red`, `--Green`, `--Blue` or `--Black` options.
 
 
-# Contributing
+# Hacking/Contributing
+
+### Architecture
+
+This section will be filled out in more detail when Jai is publically available and the Prizm architecture stabilizes.  In the meantime, we just mention that Prizm is using [Dear ImGui](https://github.com/ocornut/imgui) for its UI and [SDL](https://github.com/libsdl-org/SDL) for platform operations, this won't change since these libraries are quite familiar to potential users and it should be as easy as possible to modify the Prizm source code.
+
+### Coding Style
 
 The coding style is non-dogmatic but sticking to the following conventions would be appreciated.
 
@@ -131,7 +137,7 @@ The coding style is non-dogmatic but sticking to the following conventions would
 
 Prizm should not encourage the user to generate .obj files that do not load in other viewers, so any extensions should work via obj comments, perhaps as a post processing step invoked via a command annotation.
 
-# Release Process
+### Release Process
 
 This tool is intended to be hackable and compiled from source as you use it. So it doesn't really make sense to release binaries, however, this is what we do while Jai is in closed beta:
 
