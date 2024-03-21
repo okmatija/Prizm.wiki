@@ -12,7 +12,7 @@ Here are a few videos demonstrating Prizm's main features, the videos cover most
 
 ### Labelling and Annotations
 
-[Prism-0.9.0-Demo.webm](https://github.com/okmatija/Prizm/assets/1313794/b75f39c1-34c5-4f1a-a2ec-395b6bcd4ce7)
+[Prism-0.9.1-Demo2.webm](https://github.com/okmatija/Prizm/assets/1313794/0a9199f0-5f7d-4b68-b647-271f5258c3f0)
 
 ### Window Manipulation
 
