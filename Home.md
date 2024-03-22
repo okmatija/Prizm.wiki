@@ -126,9 +126,9 @@ Prizm has a header-only C++ API for writing .obj files with Prism-specific exten
 
 ### Architecture
 
-This section will be filled out in more detail when Jai is publically available and the Prizm architecture stabilizes.  In the meantime, we just mention that Prizm is using [Dear ImGui](https://github.com/ocornut/imgui) for its UI and [SDL](https://github.com/libsdl-org/SDL) for platform operations, this won't change since these libraries are quite familiar to potential users and it should be as easy as possible to modify the Prizm source code.
+This section will be filled out in more detail when Jai is publically available and the Prizm architecture stabilizes.  In the meantime, it's worth mentioning that Prizm is using [Dear ImGui](https://github.com/ocornut/imgui) for its UI and [SDL](https://github.com/libsdl-org/SDL) for platform operations, this won't change since these libraries are quite familiar to potential users and it should be as easy as possible to modify the Prizm source code.
 
-Note: We also tried using [raylib](https://www.raylib.com/) for the platform operations, but as of March 2024, it seems not to support borderless windows as well as SDL (it seems to be [quite fiddly](https://github.com/rossy/borderless-window/) to do this right). We also experimented with writing an entirely custom platform layer but it seems annoying to properly test this on Linux because a good implementation would need to support both X11 and Wayland.
+Note: I also tried using [raylib](https://www.raylib.com/) for the platform operations, but as of March 2024, it seems not to support borderless windows as well as SDL (it seems to be [quite fiddly](https://github.com/rossy/borderless-window/) to do this right). I also experimented with writing an entirely custom platform layer but it seems annoying to properly test this on Linux because a good implementation would need to support both X11 and Wayland.
 
 ### Coding Style
 
