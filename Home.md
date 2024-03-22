@@ -32,14 +32,13 @@ _There is a minor bug with the text indicating the mouse/keyboard presses in thi
 
 ### TLDR;
 
-The following video demos most of the major features.
-
-* Load `.obj` geometry from files/folders via drag/drop or via the command line.
-* Identify bugs in your algorithms by inspecting geometry using a UI designed to help you work quickly.
-* Attach text annotations to points/segments/triangles and view them in the Prizm to help you debug.
-* Use console commands to process loaded geometry to help you figure out more complicated bugs.
-* Use a convenient obj writing API to log .obj files from anywhere in your C++ program.
-* Built-in support for logging Unreal Engine geometry library data types, this will be expanded and similar support for other systems is planned
+* Load .obj geometry from files/folders, with an option to monitor and hot-reload changes.
+* Find and visualize bugs in awkwardly shaped meshes or amongst multiple meshes using a UI that helps you work fast.
+* Attach text annotations to various geometric elements and view them within Prizm.
+* Use console commands to process loaded geometry to help you tackle more complicated bugs.
+* Use an API, configured and accessed via the UI, to log .obj files from anywhere in your program.
+* The API supports working with the Unreal geometry library and I am planning similar support for other tools/libraries.
+* Prizm runs Linux and Windows and is distributed under the MIT license.
 * For real-time support you can join the [Discord](https://discord.gg/zxKqvwmXNs).
 
 ### Loading Data
