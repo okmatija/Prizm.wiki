@@ -40,6 +40,7 @@ The following video demos most of the major features.
 * Use console commands to process loaded geometry to help you figure out more complicated bugs.
 * Use a convenient obj writing API to log .obj files from anywhere in your C++ program.
 * For real-time support you can join the [Discord](https://discord.gg/zxKqvwmXNs).
+* Built-in support for logging Unreal Engine geometry library data types, this will be expanded and similar support for other systems is planned
 
 ### Loading Data
 
