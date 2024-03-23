@@ -1,16 +1,42 @@
-There was a report that webm videos didn't play well on Firefox, this page tests mp4 files to check if we want to switch
+# Video Tutorials (.mp4 format)
 
-### Basic Features mp4
+_This page duplicates the [Video Tutorials](https://github.com/okmatija/Prizm/wiki#video-tutorials) section on the home page, but uses .mp4 videos, which are slightly blurry may be better supported on your browser_
 
-https://github.com/okmatija/Prizm/assets/1313794/8df3e097-18ba-4bea-8911-2085da7e536c
+Here are a few videos demonstrating Prizm's main features, the videos cover most of what is described in the Features section. The timeline scrubbing feature of .webm files uploaded to GitHub make them convenient to browse.
 
-### Basic Features mp4
+### Basic Features
 
-https://github.com/okmatija/Prizm/assets/1313794/c17c05bf-1f62-4bc3-894c-0d6ab23cd458
-
-
-https://github.com/okmatija/Prizm/assets/1313794/f4636956-17e2-4531-8a40-77728170bae3
+This video covers: loading files, camera controls, changing settings on single items, changing settings on multiple selected items, inspecting many files in various ways.
 
 
-https://github.com/okmatija/Prizm/assets/1313794/35e8e2df-b2b4-4ee2-aaec-2267595aea73
+https://github.com/okmatija/Prizm/assets/1313794/1e132fde-96dc-4e77-98d4-e07fc1aa81dd
 
+
+### Console Commands and Clipping
+
+This video inspects a file logged by buggy mesh boolean code. It covers the useful "sphere clipping" feature, console commands for finding open boundaries, perturbing vertices and locating triangles by index.
+
+
+https://github.com/okmatija/Prizm/assets/1313794/cf6c6e6e-55d9-4ca8-acc7-21d131b0fbaa
+
+
+
+### Labelling and Annotations
+
+This video covers: annotations (string data) associated with obj files/elements/vertices, how annotations can be visualized/stylized in the viewport, how console commands can be executed when a file is loaded, how label format can be tweaked e.g., to inspect precise coordinate data.
+
+
+https://github.com/okmatija/Prizm/assets/1313794/09d0ec97-3161-4fa5-824b-7153491fc200
+
+
+
+### Window Manipulation and Hot-Reloading
+
+This video covers: reloading/hot-reloading files loaded in Prizm, quickly moving/resizing the Prizm window without pixel perfect cursor positioning on the window border/menu bar, adjusting window opacity and changing the Prizm logo color to help you identify datasets loaded in different instances of Prizm.
+
+
+https://github.com/okmatija/Prizm/assets/1313794/859ecee2-3e12-460d-b024-88defc41a176
+
+
+
+_There is a minor bug with the text indicating the mouse/keyboard presses in this video: when resizing/repositioning the Prizm window the text is "Alt" but it should be "Alt LMB" since these operations are triggered by dragging LMB clicks while holding Alt._
