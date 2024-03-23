@@ -1,0 +1,1 @@
+There was a report that webm videos didn't play well on Firefox, this page tests mp4 files to check if we want to switch
