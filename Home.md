@@ -1,6 +1,6 @@
 # Video Tutorials
 
-_Note: If your browser doesn't support .webm video format, you can visit the [Video Tutorials (.mp4 format)](https://github.com/okmatija/Prizm/wiki/Video-Tutorials-(.mp4-format)) page instead._
+_Note: If your browser doesn't support webms you can visit [Video Tutorials (.mp4 format)](https://github.com/okmatija/Prizm/wiki/Video-Tutorials-(.mp4-format)) instead, that page duplicates this section but uses mp4s instead._
 
 Here are a few videos demonstrating Prizm's main features, the videos cover most of what is described in the Features section. The timeline scrubbing feature of .webm files uploaded to GitHub make them convenient to browse.
 
