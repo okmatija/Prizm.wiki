@@ -6,6 +6,16 @@ Here are a few videos demonstrating Prizm's main features, the videos cover most
 
 This video covers: loading files, camera controls, changing settings on single items, changing settings on multiple selected items, inspecting many files in various ways.
 
+<details>
+<summary>Basic Features Demo (.mp4)</summary>
+https://github.com/okmatija/Prizm/assets/1313794/15dcafec-b650-4b7a-8884-7b45f81028ae
+</details>
+
+<details>
+<summary>Basic Features Demo (.webm)</summary>
+[Prism-0.9.1-Demo1.webm](https://github.com/okmatija/Prizm/assets/1313794/61ccb435-d997-4c00-aa74-6b1f05a68757)
+</details>
+
 [Prism-0.9.1-Demo1.webm](https://github.com/okmatija/Prizm/assets/1313794/61ccb435-d997-4c00-aa74-6b1f05a68757)
 
 ### Console Commands and Clipping
