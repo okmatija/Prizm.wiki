@@ -146,6 +146,7 @@ The coding style is non-dogmatic but sticking to the following conventions would
 - `init(thing : *Thing)`/`deinit(thing : *Thing)` functions should work on stack instances as well as values on the heap and hence they shouldn't call `free`?
 - When you rename a function, particularly a console command, search all .jai and .obj files for the name so you can fix all the references, we think good, unambiguous user documentation is important!
 - Don't indent line with the case keyword in a switch statement (`if ==`), but do indent the case body, this makes the switch statement indent in a similar way to if-else statements.
+- Consider writing long comments on a single line, this way the user can control how much vertical space long comments occupy (by wrapping lines, or not). 
 
 Prizm should not encourage the user to generate .obj files that do not load in other viewers, so any extensions should work via obj comments, perhaps as a post processing step invoked via a command annotation.
 
