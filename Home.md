@@ -159,8 +159,7 @@ This tool is intended to be hackable and compiled from source as you use it. So 
 2. Compile using: `jai first.jai - release`.  Do the following:
     * Test all the files in the `shapes` folder load correctly: `Prizm.exe shapes/*obj`
     * Test a large obj file (>200MB) file.
-    * (Recompile with USE_MEMORY_DEBUGGER=true) Test there are no memory leaks by executing various workflows (load files, enable/disable annotations, run commands...)
-    * Ensure USE_MEMORY_DEBUGGER=false
+    * (Recompile with `jai first.jai - verydebug`) Test there are no memory leaks by executing various workflows (load files, enable/disable annotations, run commands...)
 
 4. Compile using: `jai first.jai - shipping` this will build the release executable, set the icon (windows only) and create the .zip file with the correct name.
     * Unzip the zip and launch the Prizm executable.
