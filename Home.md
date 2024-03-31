@@ -163,6 +163,7 @@ This tool is intended to be hackable and compiled from source as you use it. So 
     * Test all the files in the `shapes/` folder load correctly.
     * Test a large obj file (>200MB) file.
     * Test the C++ API works by calling the `Prizm::documentation` and `Prizm::DocumentationForUnreal` functions.
+    * Test there are no memory leaks
 
 4. Use the GitHub UI to complete the release:
     * Upload the release zip for windows and linux (currently you need to run step 2. on both operating systems).
