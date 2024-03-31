@@ -156,14 +156,16 @@ This tool is intended to be hackable and compiled from source as you use it. So 
 
 1. Update `changelog.jai` with the release date. Update `EXPECTED_COMPILER_VERSION_INFO`
 
-2. Compile using: `jai first.jai - shipping`, this will build the release executable, set the icon (windows only) and create the .zip file with the correct name.
+2. Compile using: `jai first.jai - release`.  Do the following:
+    * Test all the files in the `shapes` folder load correctly: `Prizm.exe shapes/*obj`
+    * Test a large obj file (>200MB) file.
+    * (Recompile with USE_MEMORY_DEBUGGER=true) Test there are no memory leaks by executing various workflows (load files, enable/disable annotations, run commands...)
+    * Ensure USE_MEMORY_DEBUGGER=false
 
-3. Test the release.
+4. Compile using: `jai first.jai - shipping` this will build the release executable, set the icon (windows only) and create the .zip file with the correct name.
     * Unzip the zip and launch the Prizm executable.
     * Test all the files in the `shapes/` folder load correctly.
-    * Test a large obj file (>200MB) file.
-    * Test the C++ API works by calling the `Prizm::documentation` and `Prizm::DocumentationForUnreal` functions.
-    * Test there are no memory leaks
+    * Test the basic C++ API works by calling the `Prizm::documentation`.
 
 4. Use the GitHub UI to complete the release:
     * Upload the release zip for windows and linux (currently you need to run step 2. on both operating systems).
