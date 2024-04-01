@@ -53,7 +53,7 @@ _There is a minor bug with the text indicating the mouse/keyboard presses in thi
 * Files which have changed on disk since they were loaded are marked with an asterisk and changed visible items can be reloaded with **`F5`**.
 * Only .obj  files are supported. We attempt to handle errors in the obj file gracefully while reporting errors/warnings in the Console.
 
-### Supported .obj Syntax
+### Supported .obj Features
 
 The following features are supported. See [this page](https://paulbourke.net/dataformats/obj/) for more details on each feature.
 
