@@ -53,6 +53,32 @@ _There is a minor bug with the text indicating the mouse/keyboard presses in thi
 * Files which have changed on disk since they were loaded are marked with an asterisk and changed visible items can be reloaded with **`F5`**.
 * Only .obj  files are supported. We attempt to handle errors in the obj file gracefully while reporting errors/warnings in the Console.
 
+#### Supported obj features
+
+The following features are supported. See [this page]() for more details on each feature.
+
+| Syntax | Description | Status | Notes |
+| :--- | :--- | :--- | :--- |
+| `v X Y` | 2D Geometric Vertex (v-directive) | Supported | `X,Y` are floats |
+| `v X Y X` | 3D Geometric Vertex (v-directive) | Supported | `X,Y,Z` are floats |
+| `p I` | Point Element (p-directive) | Supported | `I` is a non-zero integer |
+| `p I J...` | Point Cloud (p-directive) | Supported | `I,J,...` are a non-zero integers |
+| `l I J` | Line/Segment Element (l-directive) | Supported | `I,J` are non-zero integers |
+| `l I J K...` | Polyline (l-directive) | Supported | `I,J,K...` are non-zero integers |
+| `f I J K` | Triangle Element (f-directive) | Supported | `I,J,K` are non-zero integers |
+| `f I J K L...` | Triangle Fan (f-directive) | Supported | `I,J,K,L...` are non-zero integers |
+| `v X Y` | Geometric Vertex (v-directive) | Supported | `X,Y` are floats |
+
+Notes:
+
+* Missing normals (occuring when a face uses an index which exceeds the number of normals in the file) are set to zero
+* Missing vertices (occuring when a face uses an index which exceeds the number of vertices in the file) are positioned at an "Invalid Point" position
+* Vertices with invalid components (inf/nan) have those components set to the corresponding component of "Invalid Point"
+* Normals/tangents with invalid components (inf/nan) have those components set to zero
+* Invalid faces are ignored in some cases, in other cases we still fail to parse and don't load the shape
+* Note: The "Invalid Point" defaults to (0,0,0) but is customizable under 'Options' in the main panel
+
+
 ### Camera Controls
 
 Camera interactions should be fast and require minimal fiddling to look at what you want.
