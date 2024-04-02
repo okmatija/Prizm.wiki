@@ -23,7 +23,7 @@ https://github.com/okmatija/Prizm/assets/1313794/cf6c6e6e-55d9-4ca8-acc7-21d131b
 
 ### Labelling and Annotations
 
-This video covers: annotations (string data) associated with obj files/elements/vertices, how annotations can be visualized/stylized in the viewport, how console commands can be executed when a file is loaded, how label format can be tweaked e.g., to inspect precise coordinate data.
+This video covers: annotations (string data) associated with OBJ files/elements/vertices, how annotations can be visualized/stylized in the viewport, how console commands can be executed when a file is loaded, how label format can be tweaked e.g., to inspect precise coordinate data.
 
 
 https://github.com/okmatija/Prizm/assets/1313794/09d0ec97-3161-4fa5-824b-7153491fc200
