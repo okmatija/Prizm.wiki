@@ -51,64 +51,7 @@ _There is a minor bug with the text indicating the mouse/keyboard presses in thi
 * Loaded items are added under an appropriate folder name to the item list window in the top left. The checkbox to the left of the filename indicates visibility.
 * Files are given a color by hashing the fully pathed filename which helps differentiate files and make them easier to track across sessions.
 * Files which have changed on disk since they were loaded are marked with an asterisk and changed visible items can be reloaded with **`F5`**.
-* Only .obj  files are supported. We attempt to handle errors in the obj file gracefully while reporting errors/warnings in the Console.
-
-### Supported .obj Features
-
-The text below summarizes subset of the [.obj format](https://paulbourke.net/dataformats/obj/) which is supported and explains the parts which are omitted.  Prizm's [load_obj](https://github.com/okmatija/Prizm/blob/main/source/io_obj.jai) function, which implements this, should be easy to follow. 
-
-#### Supported Features
-
-| Syntax | Description | Notes |
-| :--- | :--- | :--- |
-| `v vx vy [vz]` | 2D [3D] Geometric Vertex | |
-| `vn nx ny [nz]` | 2D [3D] Geometric Normal | Annotions not supported |
-| `p vi [...]` | Point Element [Point Cloud] | |
-| `l vi vj [...]` | Line Element [Polyline] | |
-| `f vi vj vk [...]` | Triangle Element [Triangle Fan] | |
-| `p vi//ni [...]` | Oriented Point Element [Point Cloud] | |
-| `l vi//ni vj//nj [...]` | Oriented Line Element [Polyline] | |
-| `f vi//ni vj//nj vk//nk [...]` | Oriented Triangle Element [Triangle Fan] | |
-
-Notes:
-
-* `vx,vy,vz` are floating point coordinate values.
-    * If `vz` is ommitted it is set to `0`
-    * Prizm will replace any `inf`/`nan` values with the corresponding component of "Invalid Point", which defaults to `(0,0,0)`.
-    * "Invalid Point" can be customized under "File > Preferences > Item List" (this is not the best location for this option).
-* `nx,ny,nz` are floating point normal component values.
-    * If `nz` is ommitted it is set to `0` (_Note: Actually in this case the parser fails, this needs fixing..!_)
-    * Prizm will replace any `inf`/`nan` values with `0`
-* `vi,vj,vk` are 1-based, non-zero integers referencing v-directives.
-    * Negative indices refer to the v-directives immediately previous to the current element.
-    * Invalid/out of range references will be updated to reference a new vertex positioned at the "Invalid Point" position.
-* `ni,nj,nk` are 1-based, non-zero integers referencing vn-directives.
-    * Negative indices refer to the vn-directives immediately previous to the current element.
-    * Invalid/out of range references will be ignored and elements using them will store zeroed normals.
-* If any syntax is malformed Prizm will ignore that line and try to continue loading the shape
-* _When visualizing normals in Prizm there is an option to scale the normals, and the scaling can be applied after normalizing the data from the file (default), or without normalization (requires unchecking the checkbox under e.g., "Details > Display > Triangles > Normals Style"). Disabling normalization could be useful if the obj normals have lengths which encode something where you are interested in._
-
-#### Planned Features
-
-The following features are planned but not yet implemented, the parser will just ignore these lines and print a warning.
-
-| Syntax | Description | Notes |
-| :--- | :--- | :--- |
-| `vt tu tv [tw]` | Texture Vertex | Annotations will not be supported |
-| `f vi/ti vj/ti vk/tk` | Triangle Element with UVs but not normals | |
-| `f I/U/A J/V/B K/W/C` | Triangle Element with UVs and normals | |
-| `g` | Grouping | Annotation semantics TBD  |
-| `o` | Object Name | Annotation semantics TBD |
-| `usemap` | Texture Map Specification | |
-
-Notes:
-
-* `tu,tv,tw` are texture map UV values (`tw` is a 3D texture coordinate).
-* Annotations added to group/object name lines have so far undefined semantics (should we ignore them, apply them to all elements, handle them some other way?)
-
-#### Unsupported Features
-
-All features not supported or planned will likely never be supported.  Prizm assume users are working with simplex geometry, not smooth primitives so free-form curve/surface statements are unsupported (these are not very useful for debugging), also the obj format rendering/display configuration features are replaced with Prizm's own features, which we configure using command annotations (see below).
+* Only .obj  files are supported, see [here](https://github.com/okmatija/Prizm/wiki#supported-obj-features) for more details. We attempt to handle errors in the obj file gracefully while reporting errors/warnings in the Console.
 
 ### Camera Controls
 
@@ -180,6 +123,60 @@ Prizm has a header-only C++ API for writing .obj files with Prism-specific exten
 * Start Prizm passing the `--AlwaysOnTop` option on the command line and use the unfocussed window opacity option located under "View > Window Settings" to implement a useful workflow where you are able to step through in your debugger while (re)loading any generated obj files. You could also put your debugger and Prizm side-by-side in your window manager but the opacity trick is useful for small screens e.g., when working on a laptop.
 * You can click on the Prism icon in the top left of the window menu bar to cycle through various colors, this can be useful if you have multiple instances of Prizm running with different data loaded in each one.  You can also set the color via the command line using the `--Red`, `--Green`, `--Blue` or `--Black` options.
 * You can use Prizm as a simple modeling tool as follows: Make an .obj file with a single triangle in it, load it in Prizm and ensure the auto-reload checkbox is enabled under "Details > Display > Selection", and then you can made edits to your .obj file and see the new changes in Prizm each time you save the file.  Prizm gracefully handles broken .obj files and will attempt to give you useful error messages. This workflow can be useful when you're creating test cases for your code.
+
+### Supported OBJ Features
+
+The text below summarizes subset of the [.obj format](https://paulbourke.net/dataformats/obj/) which is supported and explains the parts which are omitted.  Prizm's [load_obj](https://github.com/okmatija/Prizm/blob/main/source/io_obj.jai) function, which implements this, should be easy to follow. 
+
+The following features are supported:
+
+| Syntax | Description | Notes |
+| :--- | :--- | :--- |
+| `v vx vy [vz]` | 2D [3D] Geometric Vertex | |
+| `vn nx ny [nz]` | 2D [3D] Geometric Normal | Annotions not supported |
+| `p vi [...]` | Point Element [Point Cloud] | |
+| `l vi vj [...]` | Line Element [Polyline] | |
+| `f vi vj vk [...]` | Triangle Element [Triangle Fan] | |
+| `p vi//ni [...]` | Oriented Point Element [Point Cloud] | |
+| `l vi//ni vj//nj [...]` | Oriented Line Element [Polyline] | |
+| `f vi//ni vj//nj vk//nk [...]` | Oriented Triangle Element [Triangle Fan] | |
+
+Notes:
+
+* `vx,vy,vz` are floating point coordinate values.
+    * If `vz` is ommitted it is set to `0`
+    * Prizm will replace any `inf`/`nan` values with the corresponding component of "Invalid Point", which defaults to `(0,0,0)`.
+    * "Invalid Point" can be customized under "File > Preferences > Item List" (this is not the best location for this option).
+* `nx,ny,nz` are floating point normal component values.
+    * If `nz` is ommitted it is set to `0` (_Note: Actually in this case the parser fails, this needs fixing..!_)
+    * Prizm will replace any `inf`/`nan` values with `0`
+* `vi,vj,vk` are 1-based, non-zero integers referencing v-directives.
+    * Negative indices refer to the v-directives immediately previous to the current element.
+    * Invalid/out of range references will be updated to reference a new vertex positioned at the "Invalid Point" position.
+* `ni,nj,nk` are 1-based, non-zero integers referencing vn-directives.
+    * Negative indices refer to the vn-directives immediately previous to the current element.
+    * Invalid/out of range references will be ignored and elements using them will store zeroed normals.
+* If any syntax is malformed Prizm will ignore that line and try to continue loading the shape
+* _When visualizing normals in Prizm there is an option to scale the normals, and the scaling can be applied after normalizing the data from the file (default), or without normalization (requires unchecking the checkbox under e.g., "Details > Display > Triangles > Normals Style"). Disabling normalization could be useful if the obj normals have lengths which encode something where you are interested in._
+
+The following features are planned but not yet implemented, the parser will just ignore these lines and print a warning.
+
+| Syntax | Description | Notes |
+| :--- | :--- | :--- |
+| `vt tu tv [tw]` | Texture Vertex | Annotations will not be supported |
+| `f vi/ti/ni vj/tj/nj vk/tk/nk` | Triangle Element with UVs and with normals | |
+| `f vi/ti vj/ti vk/tk` | Triangle Element with UVs and without normals | |
+| `g` | Grouping | Annotation semantics TBD  |
+| `o` | Object Name | Annotation semantics TBD |
+| `usemap` | Texture Map Specification | |
+
+Notes:
+
+* `tu,tv,tw` are texture map UV values (`tw` is a 3D texture coordinate).
+* Annotations added to group/object name lines have so far undefined semantics (should we ignore them, apply them to all elements, handle them some other way?)
+
+All features which are not supported or planned will likely never be supported.  Prizm assume users are working with simplex geometry, not smooth primitives so free-form curve/surface statements are unsupported (these are not very useful for debugging), also the obj format rendering/display configuration features are replaced with Prizm's own features, which we configure using command annotations (see below).
+
 
 # Hacking/Contributing
 
