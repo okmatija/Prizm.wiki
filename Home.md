@@ -55,31 +55,60 @@ _There is a minor bug with the text indicating the mouse/keyboard presses in thi
 
 ### Supported .obj Features
 
-The following features are supported. See [this page](https://paulbourke.net/dataformats/obj/) for more details on each feature.
+The text below summarizes subset of the [.obj format](https://paulbourke.net/dataformats/obj/) which is supported and explains the parts which are omitted.  Prizm's [load_obj](https://github.com/okmatija/Prizm/blob/main/source/io_obj.jai) function, which implements this, should be easy to follow. 
 
-| Syntax | Description | Status | Notes |
-| :--- | :--- | :--- | :--- |
-| `v X Y` | 2D Geometric Vertex (v-directive) | Supported | `X,Y` are floats |
-| `v X Y X` | 3D Geometric Vertex (v-directive) | Supported | `X,Y,Z` are floats |
-| `vn X Y` | 2D Geometric Normal (vn-directive) | Supported | `X,Y` are floats |
-| `vn X Y Z` | 3D Geometric Normal (vn-directive) | Supported | `X,Y,Z` are floats |
-| `vt X Y` | Texture Vertex (vt-directive) | Support Planned  | `X,Y` are floats |
-| `p I` | Point Element (p-directive) | Supported | `I` is a non-zero integer |
-| `p I J...` | Point Cloud (p-directive) | Supported | `I,J,...` are a non-zero integers |
-| `l I J` | Line/Segment Element (l-directive) | Supported | `I,J` are non-zero integers |
-| `l I J K...` | Polyline (l-directive) | Supported | `I,J,K...` are non-zero integers |
-| `f I J K` | Triangle Element (f-directive) | Supported | `I,J,K` are non-zero integers |
-| `f I J K L...` | Triangle Fan (f-directive) | Supported | `I,J,K,L...` are non-zero integers |
+#### Supported Features
+
+| Syntax | Description | Notes |
+| :--- | :--- | :--- |
+| `v vx vy [vz]` | 2D [3D] Geometric Vertex | |
+| `vn nx ny [nz]` | 2D [3D] Geometric Normal | Annotions not supported |
+| `p vi [...]` | Point Element [Point Cloud] | |
+| `l vi vj [...]` | Line Element [Polyline] | |
+| `f vi vj vk [...]` | Triangle Element [Triangle Fan] | |
+| `p vi//ni [...]` | Oriented Point Element [Point Cloud] | |
+| `l vi//ni vj//nj [...]` | Oriented Line Element [Polyline] | |
+| `f vi//ni vj//nj vk//nk [...]` | Oriented Triangle Element [Triangle Fan] | |
 
 Notes:
 
-* Missing normals (occuring when an element references an vn-directive index which exceeds the number of normals in the file) are set to zero
-* Missing vertices (occuring when an element references a v-directive index which exceeds the number of vertices in the file) are positioned at an "Invalid Point" position
-* v-directives with invalid components (inf/nan) have those components set to the corresponding component of "Invalid Point"
-* vn-directives with invalid components (inf/nan) have those components set to zero
-* Invalid faces are ignored in some cases, in other cases we still fail to parse and don't load the shape
-* "Invalid Point" defaults to (0,0,0) but is customizable under "File > Preferences > Item List > Invalid Point" (not the best location for this option)
+* `vx,vy,vz` are floating point coordinate values.
+    * If `vz` is ommitted it is set to `0`
+    * Prizm will replace any `inf`/`nan` values with the corresponding component of "Invalid Point", which defaults to `(0,0,0)`.
+    * "Invalid Point" can be customized under "File > Preferences > Item List" (this is not the best location for this option).
+* `nx,ny,nz` are floating point normal component values.
+    * If `nz` is ommitted it is set to `0` (_Note: Actually in this case the parser fails, this needs fixing..!_)
+    * Prizm will replace any `inf`/`nan` values with `0`
+* `vi,vj,vk` are 1-based, non-zero integers referencing v-directives.
+    * Negative indices refer to the v-directives immediately previous to the current element.
+    * Invalid/out of range references will be updated to reference a new vertex positioned at the "Invalid Point" position.
+* `ni,nj,nk` are 1-based, non-zero integers referencing vn-directives.
+    * Negative indices refer to the vn-directives immediately previous to the current element.
+    * Invalid/out of range references will be ignored and elements using them will store zeroed normals.
+* If any syntax is malformed Prizm will ignore that line and try to continue loading the shape
+* _When visualizing normals in Prizm there is an option to scale the normals, and the scaling can be applied after normalizing the data from the file (default), or without normalization (requires unchecking the checkbox under e.g., "Details > Display > Triangles > Normals Style"). Disabling normalization could be useful if the obj normals have lengths which encode something where you are interested in._
 
+#### Planned Features
+
+The following features are planned but not yet implemented, the parser will just ignore these lines and print a warning.
+
+| Syntax | Description | Notes |
+| :--- | :--- | :--- |
+| `vt tu tv [tw]` | Texture Vertex | Annotations will not be supported |
+| `f vi/ti vj/ti vk/tk` | Triangle Element with UVs but not normals | |
+| `f I/U/A J/V/B K/W/C` | Triangle Element with UVs and normals | |
+| `g` | Grouping | Annotation semantics TBD  |
+| `o` | Object Name | Annotation semantics TBD |
+| `usemap` | Texture Map Specification | |
+
+Notes:
+
+* `tu,tv,tw` are texture map UV values (`tw` is a 3D texture coordinate).
+* Annotations added to group/object name lines have so far undefined semantics (should we ignore them, apply them to all elements, handle them some other way?)
+
+#### Unsupported Features
+
+All features not supported or planned will likely never be supported.  Prizm assume users are working with simplex geometry, not smooth primitives so free-form curve/surface statements are unsupported (these are not very useful for debugging), also the obj format rendering/display configuration features are replaced with Prizm's own features, which we configure using command annotations (see below).
 
 ### Camera Controls
 
@@ -116,14 +145,14 @@ Prizm has a console which displays information/error messages and allows users t
 * The console can be toggled with **\`** (backtick) and closed with **`Esc`**.
 * Console commands are invoked with their name followed by space separated arguments, there are no parentheses delimiting arguments or commas separating them. Items are referenced by integers shown in the item list prefixed with a # but note that the # is not written in command arguments.
 * The console supports tab-completion for command names and when the name is unique pressing tab will display the command documentation.
-* If you have access to the Jai compiler you can add console commands by writing a regular Jai procedures and adding a `@RegisterCommand` [note](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#notes). Any comments immediately above the function definition will be extracted and displayed as documentation in the console.  See [commands.jai](https://github.com/okmatija/Prizm/blob/master/source/console/commands.jai) for examples.
+* If you have access to the Jai compiler you can add console commands by writing a regular Jai procedures and adding a `@RegisterCommand` [note](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#notes). Any comments immediately above the function definition will be extracted and displayed as documentation in the console.  See [commands.jai](https://github.com/okmatija/Prizm/blob/main/source/console/commands.jai) for examples.
 * The console will appear automatically when an error message is reported (e.g., if a file cannot be loaded) but otherwise it needs to be toggled manually.  When writing commands, try to make sure they report useful error messages.
 
 ### Labelling and Annotations
 
-Many algorithms require careful manipulation of indices and positions, Prizm can help you find bugs in such code by visualizing indices/coordinates as text in the viewport. In other cases it can be helpful to associate and visualize text next to point/segment/triangle elements, in Prizm these are called _annotations_ and they are specified in the `.obj` file via obj comments. See [Demo.obj](https://github.com/okmatija/Prizm/blob/master/shapes/Demo.obj) for an example of an annotated obj file.
+Many algorithms require careful manipulation of indices and positions, Prizm can help you find bugs in such code by visualizing indices/coordinates as text in the viewport. In other cases it can be helpful to associate and visualize text next to point/segment/triangle elements, in Prizm these are called _annotations_ and they are specified in the `.obj` file via obj comments. See [Demo.obj](https://github.com/okmatija/Prizm/blob/main/shapes/Demo.obj) for an example of an annotated obj file.
 
-* Obj comments placed on the same line as vertex/segment/triangle declarations (i.e., lines starting with `v`, `l`, or `f` directives) create annotations.
+* Obj comments placed on the same line as vertex/segment/triangle declarations (i.e., lines starting with `v`, `l`, or `f` directives) create annotations. _Note: Extending the obj format in this way is not entirely new e.g., see this [ZBrush example](https://paulbourke.net/dataformats/obj/colour.html)_.
 * Obj comments placed at the start of the file are parsed into a block/header annotation which is added to the tooltip that appears when the filename is hovered. This is useful to record a comment explaining the geometry stored in a particular file.  This behaviour is off by default but can be enabled via "File > Preferences > Item List > Show Header Annotation Tooltips".
 * Element index labels can be toggled by pressing **`i`** or by clicking the corresponding ribbon button.
 * Vertex index/positions labels can be cycled by pressing **`x`** or by clicking the corresponding ribbon button.
@@ -133,7 +162,7 @@ Many algorithms require careful manipulation of indices and positions, Prizm can
 
 ### Command Annotations
 
-When users load files in Prizm often the first thing they do is configure various rendering settings.  This configuration is usually done via the UI but most things can also be configured via console commands (e.g., use `set_edges_width` to enable triangle edge rendering), this is particularly useful in combination with Prizm's _command annotations_ feature.  Command annotations allow you execute console commands immediately after an the obj file has been loaded, they are specified in the obj file on lines that look like this: `#! command_name arg1 arg2` (this syntax is inspired by the "hashbang" character sequence used to introduce an interpreter directive on Unix).  A workflow which has been handy in some cases is to write console commands that do processing specific to the problem your are currently debugging, and then call them automatically via command annotations written to your debug files. For more details on command annotations, see the `command` and `documentation` functions in the [`Prizm.h`](https://github.com/okmatija/Prizm/blob/master/api/cpp/Prizm.h) file.
+When users load files in Prizm often the first thing they do is configure various rendering settings.  This configuration is usually done via the UI but most things can also be configured via console commands (e.g., use `set_edges_width` to enable triangle edge rendering), this is particularly useful in combination with Prizm's _command annotations_ feature.  Command annotations allow you execute console commands immediately after an the obj file has been loaded, they are specified in the obj file on lines that look like this: `#! command_name arg1 arg2` (this syntax is inspired by the "hashbang" character sequence used to introduce an interpreter directive on Unix).  A workflow which has been handy in some cases is to write console commands that do processing specific to the problem your are currently debugging, and then call them automatically via command annotations written to your debug files. For more details on command annotations, see the `command` and `documentation` functions in the [`Prizm.h`](https://github.com/okmatija/Prizm/blob/main/api/cpp/Prizm.h) file.
 
 ### C++ API, `Prizm.h`
 
