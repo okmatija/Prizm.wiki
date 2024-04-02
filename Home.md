@@ -144,9 +144,8 @@ The following features are supported:
 Notes:
 
 * `vx,vy,vz` are floating point coordinate values.
-    * If `vz` is ommitted it is set to `0`
-    * Prizm will replace any `inf`/`nan` values with the corresponding component of "Invalid Point", which defaults to `(0,0,0)`.
-    * "Invalid Point" can be customized under "File > Preferences > Item List" (this is not the best location for this option).
+    * If `vz` is omitted it is set to `0`
+    * Prizm will replace any `inf`/`nan` values with the corresponding component of "Invalid Point", which defaults to `(0,0,0)`.  "Invalid Point" can be customized under "File > Preferences > Item List" (this is not the best location for this option).
 * `nx,ny,nz` are floating point normal component values.
     * If `nz` is ommitted it is set to `0` (_Note: Actually in this case the parser fails, this needs fixing..!_)
     * Prizm will replace any `inf`/`nan` values with `0`
@@ -157,7 +156,7 @@ Notes:
     * Negative indices refer to the vn-directives immediately previous to the current element.
     * Invalid/out of range references will be ignored and elements using them will store zeroed normals.
 * If any syntax is malformed Prizm will ignore that line and try to continue loading the shape
-* _When visualizing normals in Prizm there is an option to scale the normals, and the scaling can be applied after normalizing the data from the file (default), or without normalization (requires unchecking the checkbox under e.g., "Details > Display > Triangles > Normals Style"). Disabling normalization could be useful if the OBJ normals have lengths which encode something where you are interested in._
+* _When visualizing normals in Prizm there is an option to scale the normals, and the scaling can be applied after normalizing the data from the file (default), or without normalization (requires unchecking the checkbox under e.g., "Details > Display > Triangles > Normals Style"). Disabling normalization is useful if the normal lengths encode something you are interested in._
 
 The following features are planned:
 
