@@ -130,7 +130,7 @@ The text below summarizes subset of the [OBJ format](https://paulbourke.net/data
 
 The following features are supported:
 
-| Syntax | Description | Notes |
+| Syntax | Description | Comments |
 | :--- | :--- | :--- |
 | `v vx vy [vz]` | 2D [3D] Geometric Vertex | |
 | `vn nx ny [nz]` | 2D [3D] Geometric Normal | Annotions not supported |
@@ -160,18 +160,21 @@ Notes:
 
 The following features are planned:
 
-| Syntax | Description | Notes |
+| Syntax | Description | Comments |
 | :--- | :--- | :--- |
 | `vt tu tv [tw]` | Texture Vertex | Annotations will not be supported |
 | `f vi/ti/ni vj/tj/nj vk/tk/nk` | Triangle Element with UVs and with normals | |
 | `f vi/ti vj/ti vk/tk` | Triangle Element with UVs and without normals | |
-| `g` | Grouping | Annotation semantics TBD  |
+| `g` | Element Grouping | Annotation semantics TBD  |
 | `o` | Object Name | Annotation semantics TBD |
 | `usemap` | Texture Map Specification | |
 
 Notes:
 
 * `tu,tv,tw` are texture map UV values (`tw` is a 3D texture coordinate).
+* `ti,tj,tk` are 1-based, non-zero integers referencing v-directives.
+    * Negative indices refer to the vt-directives immediately previous to the current element.
+    * Invalid/out of range references will be ignored and elements using them will store zeroed UVs.
 * Annotations added to group/object name lines have so far undefined semantics (should we ignore them, apply them to all elements, handle them some other way?)
 
 All features which are not supported or planned will likely never be supported, the Prizm OBJ parser will just ignore these lines and print a warning.  Prizm assumes users are working with simplex geometry, not smooth primitives so free-form curve/surface statements are unsupported (these are not very useful for debugging), also the OBJ format rendering/display configuration features are replaced with Prizm's own features, which we configure using command annotations (see below).
