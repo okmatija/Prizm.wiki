@@ -12,7 +12,7 @@ This video covers: loading files, camera controls, changing settings on single i
 
 ### Console Commands and Clipping
 
-This video inspects a file logged by buggy mesh boolean code. It covers the useful "sphere clipping" feature, console commands for finding open boundaries, perturbing vertices and locating triangles by index.
+This video inspects a file logged by buggy mesh boolean code. It covers the useful "ball clipping" feature, console commands for finding open boundaries, perturbing vertices and locating triangles by index.
 
 [Prism-0.9.1-Demo3.webm](https://github.com/okmatija/Prizm/assets/1313794/578f3cf3-c9f9-4327-838e-5f4ad284774e)
 
@@ -77,8 +77,8 @@ When debugging an algorithm it’s often helpful/necessary to inspect many diffe
 
 It often happens that only a small region of a given geometry is interesting to look at for the purposes of debugging. Prizm has some features related to clipping which make it quick and easy to focus on a subset of a shape:
 
-* _Clipping spheres_. By holding **`Shift`** and clicking with **`LMB`** on an item a clipping sphere centered at the view ray/item intersection is created and the radius is set by the subsequent mouse motion. After setting a sphere it is helpful to press **`f`** to focus the camera on the clipped result.  It is also handy to create a new sphere centered on a part of the shape now revealed by the previous clip. When a clipping sphere is created while multiple items are selected, that sphere is applied to all selected items.
-* _Clipping slabs_. These are less convenient than clipping spheres since they can only be edited via the UI. Up to three clipping slabs can be created, which are defined as planes with a range of distances from the plane in which geometry will be visible. The plane normals are initialized to the X/Y/Z axis directions and the distance ranges are initialized to fully enclose the item bounding box. The ranges and normals can be edited under "Details > Clipping".
+* _Clipping balls_. By holding **`Shift`** and clicking with **`LMB`** on an item a clipping ball centered at the view ray/item intersection is created and the radius is set by the subsequent mouse motion. After setting a ball it is helpful to press **`f`** to focus the camera on the clipped result.  It is also handy to create a new ball centered on a part of the shape now revealed by the previous clip. When a clipping ball is created while multiple items are selected, that ball is applied to all selected items.
+* _Clipping slabs_. These are less convenient than clipping balls since they can only be edited via the UI. Up to three clipping slabs can be created, which are defined as planes with a range of distances from the plane in which geometry will be visible. The plane normals are initialized to the X/Y/Z axis directions and the distance ranges are initialized to fully enclose the item bounding box. The ranges and normals can be edited under "Details > Clipping".
 * If you get into a situation where the entire shape is accidentally clipped you can use **`c`** keybind to toggle the clipping shapes, and then use **`f`** to re-focus the camera.
 
 ### Console Commands
