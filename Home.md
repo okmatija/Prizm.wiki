@@ -220,6 +220,7 @@ This tool is intended to be hackable and compiled from source as you use it. So 
 
 4. Compile using: `jai first.jai - shipping` this will build the release executable, set the icon (windows only) and create the .zip file with the correct name.
     * Unzip the zip and launch the Prizm executable.
+    * Check the size of the zip, if its suddenly huge you may have included some temp files e.g., delete the .mypy_cache folder if you run the mypy to check the Python API
     * Test all the files in the `shapes/` folder load correctly.
     * Test the basic C++ API works by calling the `Prizm::documentation`.
 
