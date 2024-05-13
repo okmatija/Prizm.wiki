@@ -38,8 +38,8 @@ _There is a minor bug with the text indicating the mouse/keyboard presses in thi
 * Find and visualize bugs in awkwardly shaped meshes or amongst multiple meshes using a UI that helps you work fast.
 * Attach text annotations to various geometric elements and view them within Prizm.
 * Use console commands to process loaded geometry to help you tackle more complicated bugs.
-* Use an API, configured and accessed via the UI, to log OBJ files from anywhere in your program.
-* The API supports working with the Unreal geometry library and I am planning similar support for other tools/libraries.
+* Use a C++/Python API, configured and accessed via the UI, to log OBJ files from anywhere in your program.
+* The C++ API supports working with the Unreal geometry library and I am planning similar support for other tools/libraries.
 * Prizm runs Linux and Windows and is distributed under the MIT license.
 * For real-time support you can join the [Discord](https://discord.gg/zxKqvwmXNs).
 
@@ -105,14 +105,14 @@ Many algorithms require careful manipulation of indices and positions, Prizm can
 
 ### Command Annotations
 
-When users load files in Prizm often the first thing they do is configure various rendering settings.  This configuration is usually done via the UI but most things can also be configured via console commands (e.g., use `set_edges_width` to enable triangle edge rendering), this is particularly useful in combination with Prizm's _command annotations_ feature.  Command annotations allow you execute console commands immediately after an the OBJ file has been loaded, they are specified in the OBJ file on lines that look like this: `#! command_name arg1 arg2` (this syntax is inspired by the "hashbang" character sequence used to introduce an interpreter directive on Unix).  A workflow which has been handy in some cases is to write console commands that do processing specific to the problem your are currently debugging, and then call them automatically via command annotations written to your debug files. For more details on command annotations, see the `command` and `documentation` functions in the [`Prizm.h`](https://github.com/okmatija/Prizm/blob/main/api/cpp/Prizm.h) file.
+When users load files in Prizm often the first thing they do is configure various rendering settings.  This configuration is usually done via the UI but most things can also be configured via console commands (e.g., use `set_edges_width` to enable triangle edge rendering), this is particularly useful in combination with Prizm's _command annotations_ feature.  Command annotations allow you execute console commands immediately after an the OBJ file has been loaded, they are specified in the OBJ file on lines that look like this: `#! command_name arg1 arg2` (this syntax is inspired by the "hashbang" character sequence used to introduce an interpreter directive on Unix).  A workflow which has been handy in some cases is to write console commands that do processing specific to the problem your are currently debugging, and then call them automatically via command annotations written to your debug files. For more details on command annotations, see the `command` and `documentation` functions in the [`Prizm.h`](https://github.com/okmatija/Prizm/blob/main/api/cpp/Prizm.h), or [`prizm.py`](https://github.com/okmatija/Prizm/blob/main/api/python/prizm.py) files.
 
-### C++ API, `Prizm.h`
+### OBJ file authoring APIs
 
-Prizm has a header-only C++ API for writing OBJ files with Prism-specific extensions i.e., vertex/element/header/command annotations. The API is conveniently accessed and configured via the UI under "Prism > Tools > API > C++". The "Copy #include API" button copies the required `#include`s to your clipboard, absolute paths are used so that if you're using Prizm with a project with a CI/CD pipeline this will fail if you accidently check in your debugging code (the pipeline should fail to compile on your remote build machine because it won't be able to find the Prism API headers).
+Prizm has a header-only C++ API and a Python API for writing OBJ files with Prism-specific extensions (e.g., vertex/element annotations, command annotations). The API is conveniently accessed and configured via the UI under "Prism > Tools > API". The "Copy #include lines" button in the "C++" section copies the required `#include`s to your clipboard.  There is a similar button, "Python > Copy import lines", which copies the Python import lines that you can paste into your program.  Absolute paths are used so that if you're using Prizm with a project with a CI/CD pipeline this will fail if you accidently check in your debugging code (the pipeline should fail to compile on your remote build machine because it won't be able to find the Prism API headers).
 
-* The API has functions to write geometry in plain OBJ format (based on http://paulbourke.net/dataformats/obj/) as well as functions to write Prism-specific extensions e.g., annotations and command annotations. See the `Prism::documentation()` function for more info.
-* The API can be configured to be usable with small standalone projects in which case the it will only depend on the C++ STL (future work could remove this).
+* The API has functions to write geometry in plain OBJ format (based on http://paulbourke.net/dataformats/obj/) as well as functions to write Prism-specific extensions e.g., annotations and command annotations. See the `documentation()` function for more info.
+* The C++ API can be configured to be usable with small standalone projects in which case the it will only depend on the C++ STL (future work could remove this).
 * The API optionally supports working with Unreal data types and module dependencies are optional (e.g., API functions using types/headers from the GeometryCore module can be excluded if you want to use the API in a module which doesn't depend on GeometryCore).
 
 ### Tips/Tricks
