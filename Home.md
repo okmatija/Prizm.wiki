@@ -1,3 +1,7 @@
+# Getting Started
+
+Download the relevant .zip asset from the [Releases page](https://github.com/okmatija/Prizm/releases), unzip the file and run the Prizm executable.  There is no installation process.
+
 # Video Tutorials
 
 _Note: If your browser doesn't support webms you can visit [Video Tutorials (.mp4 format)](https://github.com/okmatija/Prizm/wiki/Video-Tutorials-(.mp4-format)) instead, that page duplicates this section but uses mp4s instead._
