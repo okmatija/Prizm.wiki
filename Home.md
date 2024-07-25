@@ -197,7 +197,7 @@ Note: I also tried using [raylib](https://www.raylib.com/) for the platform oper
 The coding style is non-dogmatic but sticking to the following conventions would be appreciated.
 
 - Use the following naming convention: `function_names`, `Structs_And_Types`, `MacroNames`, `COMPILE_TIME_CONSTANTS` (including enum names)
-- Using a single space between an identifier and the `::` or `:` and don't use backslashes in identifiers. This convention is intended to make searching easier. If explicit types are used use single spaces ie `: Type =`.
+- Use a single space between an identifier and the `::` or `:` and don't use backslashes in identifiers. This convention makes searching the code easier. If explicit types are used use single spaces ie `: Type =`.
 - To improve readability avoid using `:=` for assignments unless the type can be trivially inferred from the context (unfortunately there is a lot of code that doesn't do this, but it can be gradually fixed). Note that with explicit types its a bit harder to search for declarations (unless you also know the type).
 - When you implement a feature adding a comment explaining the user-facing motivation for it next to the implementation is useful, so that we are not tempted to remove an obscure looking feature because we forgot why it was useful. Consider starting such comments with "Feature documentation:".
 - Consider using these naming convention: `_model`/`_world`/`_screen` postfix for geometry in model/world/screen space, `g_` prefix for global variables and `t_` prefix for variables in temporary storage (e.g., functions returning strings in temporary storage). Consider using a `_t` postfix for functions returning results in temporary storage.
