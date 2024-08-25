@@ -6,7 +6,7 @@ Download the relevant .zip asset from the [Releases page](https://github.com/okm
 
 _Note: If your browser doesn't support webms you can visit [Video Tutorials (.mp4 format)](https://github.com/okmatija/Prizm/wiki/Video-Tutorials-(.mp4-format)) instead, that page duplicates this section but uses mp4s instead._
 
-Here are a few videos demonstrating Prizm's main features, the videos cover most of what is described in the Features section. The timeline scrubbing feature of .webm files uploaded to GitHub make them convenient to browse.
+Here are a few videos demonstrating Prizm's main features, the videos cover most of what is described in the Features section. The timeline scrubbing feature of .webm files uploaded to GitHub make them convenient to browse.  The videos were recorded using version 0.9.1, which is now old, but the UI should not have changed that much (I will remake the videos if it does!).
 
 ### Basic Features
 
