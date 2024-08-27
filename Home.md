@@ -137,6 +137,7 @@ The following features are supported:
 | Syntax | Description | Comments |
 | :--- | :--- | :--- |
 | `v vx vy [vz]` | 2D [3D] Geometric Vertex | |
+| `v vx vy [vz] r g b` | Colored 2D [3D] Geometric Vertex | Color interpolated over elements |
 | `vn nx ny [nz]` | 2D [3D] Geometric Normal | Annotions not supported |
 | `p vi [...]` | Point Element [Point Cloud] | |
 | `l vi vj [...]` | Line Element [Polyline] | |
@@ -150,6 +151,7 @@ Notes:
 * `vx,vy,vz` are floating point coordinate values.
     * If `vz` is omitted it is set to `0`
     * Prizm will replace any `inf`/`nan` values with the corresponding component of "Invalid Point", which defaults to `(0,0,0)`.  "Invalid Point" can be customized under "File > Preferences > Item List" (this is not the best location for this option).
+* `r,g,b` are floating point color components in the range `[0, 1]`.
 * `nx,ny,nz` are floating point normal component values.
     * If `nz` is ommitted it is set to `0` (_Note: Actually in this case the parser fails, this needs fixing..!_)
     * Prizm will replace any `inf`/`nan` values with `0`
