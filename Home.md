@@ -46,6 +46,7 @@ _There is a minor bug with the text indicating the mouse/keyboard presses in thi
 * The C++ API supports working with the Unreal geometry library and I am planning similar support for other tools/libraries.
 * Prizm runs Linux and Windows and is distributed under the MIT license.
 * For real-time support you can join the [Discord](https://discord.gg/zxKqvwmXNs).
+* Features planned for future releases can be found [here](https://github.com/okmatija/Prizm/labels/enhancement).
 
 ### Loading Data
 
