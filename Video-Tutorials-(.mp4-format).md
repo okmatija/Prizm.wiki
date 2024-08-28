@@ -2,7 +2,7 @@
 
 _Note: This page duplicates the [Video Tutorials](https://github.com/okmatija/Prizm/wiki#video-tutorials) section on the home page in case your browser doesn't support .webm format_
 
-Here are a few videos demonstrating Prizm's main features, the videos cover most of what is described in the Features section. The timeline scrubbing feature of .webm files uploaded to GitHub make them convenient to browse.
+Here are a few videos demonstrating Prizm's main features, the videos cover most of what is described in the Features section. The timeline scrubbing feature of .webm files uploaded to GitHub make them convenient to browse. The videos were recorded using version 0.9.1, which is now old, but the UI should not have changed that much (I will remake the videos if it does!).
 
 ### Basic Features
 
